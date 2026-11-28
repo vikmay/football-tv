@@ -108,7 +108,7 @@
       "dateIso": "2026-11-27",
       "status": "Match Finished",
       "score": "1 - 0",
-      "scoreUpdatedAt": "2026-11-28T13:42:47.347Z"
+      "scoreUpdatedAt": "2026-11-28T21:20:35.318Z"
     },
     {
       "home": "Динамо Київ",
@@ -119,7 +119,7 @@
       "dateIso": "2026-11-28",
       "status": "Match Finished",
       "score": "0 - 2",
-      "scoreUpdatedAt": "2026-11-28T13:42:47.347Z"
+      "scoreUpdatedAt": "2026-11-28T21:20:35.318Z"
     },
     {
       "home": "Оболонь Київ",
@@ -130,7 +130,7 @@
       "dateIso": "2026-11-28",
       "status": "Match Finished",
       "score": "0 - 0",
-      "scoreUpdatedAt": "2026-11-28T13:42:47.347Z"
+      "scoreUpdatedAt": "2026-11-28T21:20:35.318Z"
     },
     {
       "home": "Епіцентр",
@@ -486,6 +486,26 @@
       "dateIso": "2026-11-28",
       "status": "NS",
       "score": ""
+    },
+    {
+      "home": "Ваннес",
+      "away": "Конкарнеау",
+      "league": "Суперкубок УЄФА",
+      "time": "21:00",
+      "date": "Сьогодні, 28 листопада",
+      "dateIso": "2026-11-28",
+      "status": "FT",
+      "score": ""
+    },
+    {
+      "home": "Лес Уліс",
+      "away": "Linas-Montlhéry",
+      "league": "Суперкубок УЄФА",
+      "time": "14:30",
+      "date": "неділя, 29 листопада",
+      "dateIso": "2026-11-29",
+      "status": "NS",
+      "score": ""
     }
   ],
   "Ліга націй УЄФА": [
@@ -526,6 +546,16 @@
       "time": "21:30",
       "date": "Сьогодні, 28 листопада",
       "dateIso": "2026-11-28",
+      "status": "2H",
+      "score": "0 - 1"
+    },
+    {
+      "home": "Greuther Fürth",
+      "away": "Армініа Бєлефелд",
+      "league": "Ліга націй УЄФА",
+      "time": "14:30",
+      "date": "неділя, 29 листопада",
+      "dateIso": "2026-11-29",
       "status": "NS",
       "score": ""
     }
@@ -560,6 +590,26 @@
       "time": "16:00",
       "date": "Сьогодні, 28 листопада",
       "dateIso": "2026-11-28",
+      "status": "NS",
+      "score": ""
+    },
+    {
+      "home": "Ваннес",
+      "away": "Конкарнеау",
+      "league": "Суперкубок УЄФА",
+      "time": "21:00",
+      "date": "Сьогодні, 28 листопада",
+      "dateIso": "2026-11-28",
+      "status": "FT",
+      "score": ""
+    },
+    {
+      "home": "Лес Уліс",
+      "away": "Linas-Montlhéry",
+      "league": "Суперкубок УЄФА",
+      "time": "14:30",
+      "date": "неділя, 29 листопада",
+      "dateIso": "2026-11-29",
       "status": "NS",
       "score": ""
     }
