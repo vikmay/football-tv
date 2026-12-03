@@ -104,10 +104,11 @@
       "away": "Лівий Берег",
       "league": "УПЛ",
       "time": "13:00",
-      "date": "Сьогодні, 2 грудня",
+      "date": "середа, 2 грудня",
       "dateIso": "2026-12-02",
-      "status": "Scheduled",
-      "score": ""
+      "status": "Match Finished",
+      "score": "0 - 0",
+      "scoreUpdatedAt": "2026-12-03T10:26:56.666Z"
     },
     {
       "home": "Шахтар Донецьк",
@@ -201,105 +202,6 @@
     }
   ],
   "Ліга чемпіонів": [
-    {
-      "home": "Буде/Глімт",
-      "away": "ЛАСК",
-      "league": "Ліга чемпіонів",
-      "time": "19:45",
-      "date": "вівторок, 24 листопада",
-      "dateIso": "2026-11-24",
-      "status": "Match Finished",
-      "score": "1 - 0",
-      "scoreUpdatedAt": "2026-11-25T14:45:37.971Z"
-    },
-    {
-      "home": "Галатасарай",
-      "away": "Астон Вілла",
-      "league": "Ліга чемпіонів",
-      "time": "19:45",
-      "date": "вівторок, 24 листопада",
-      "dateIso": "2026-11-24",
-      "status": "Match Finished",
-      "score": "1 - 0",
-      "scoreUpdatedAt": "2026-11-25T14:45:37.971Z"
-    },
-    {
-      "home": "Арсенал",
-      "away": "Боруссія Д.",
-      "league": "Ліга чемпіонів",
-      "time": "22:00",
-      "date": "вівторок, 24 листопада",
-      "dateIso": "2026-11-24",
-      "status": "Match Finished",
-      "score": "1 - 1",
-      "scoreUpdatedAt": "2026-11-25T14:45:37.971Z"
-    },
-    {
-      "home": "Комо",
-      "away": "Аек",
-      "league": "Ліга чемпіонів",
-      "time": "22:00",
-      "date": "вівторок, 24 листопада",
-      "dateIso": "2026-11-24",
-      "status": "Match Finished",
-      "score": "1 - 0",
-      "scoreUpdatedAt": "2026-11-25T14:45:37.971Z"
-    },
-    {
-      "home": "Манчестер Сіті",
-      "away": "Наполі",
-      "league": "Ліга чемпіонів",
-      "time": "22:00",
-      "date": "вівторок, 24 листопада",
-      "dateIso": "2026-11-24",
-      "status": "Match Finished",
-      "score": "2 - 2",
-      "scoreUpdatedAt": "2026-11-25T14:45:37.971Z"
-    },
-    {
-      "home": "РБ Лейпциг",
-      "away": "Ланс",
-      "league": "Ліга чемпіонів",
-      "time": "22:00",
-      "date": "вівторок, 24 листопада",
-      "dateIso": "2026-11-24",
-      "status": "Match Finished",
-      "score": "3 - 1",
-      "scoreUpdatedAt": "2026-11-25T14:45:37.971Z"
-    },
-    {
-      "home": "Реал Мадрид",
-      "away": "ПСВ",
-      "league": "Ліга чемпіонів",
-      "time": "22:00",
-      "date": "вівторок, 24 листопада",
-      "dateIso": "2026-11-24",
-      "status": "Match Finished",
-      "score": "5 - 1",
-      "scoreUpdatedAt": "2026-11-25T14:45:37.971Z"
-    },
-    {
-      "home": "Слован Братислава",
-      "away": "Бетіс",
-      "league": "Ліга чемпіонів",
-      "time": "22:00",
-      "date": "вівторок, 24 листопада",
-      "dateIso": "2026-11-24",
-      "status": "Match Finished",
-      "score": "0 - 2",
-      "scoreUpdatedAt": "2026-11-25T14:45:37.971Z"
-    },
-    {
-      "home": "Феєнорд",
-      "away": "Порту",
-      "league": "Ліга чемпіонів",
-      "time": "22:00",
-      "date": "вівторок, 24 листопада",
-      "dateIso": "2026-11-24",
-      "status": "Match Finished",
-      "score": "0 - 1",
-      "scoreUpdatedAt": "2026-11-25T14:45:37.971Z"
-    },
     {
       "home": "Сабах",
       "away": "Барселона",
