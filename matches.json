@@ -104,17 +104,18 @@
       "away": "Кривбас",
       "league": "УПЛ",
       "time": "18:00",
-      "date": "Сьогодні, 4 грудня",
+      "date": "пʼятниця, 4 грудня",
       "dateIso": "2026-12-04",
-      "status": "Scheduled",
-      "score": ""
+      "status": "Match Finished",
+      "score": "0 - 0",
+      "scoreUpdatedAt": "2026-12-04T22:48:01.346Z"
     },
     {
       "home": "Карпати Львів",
       "away": "Оболонь Київ",
       "league": "УПЛ",
       "time": "13:00",
-      "date": "субота, 5 грудня",
+      "date": "Сьогодні, 5 грудня",
       "dateIso": "2026-12-05",
       "status": "Scheduled",
       "score": ""
@@ -124,7 +125,7 @@
       "away": "Колос Ковалівка",
       "league": "УПЛ",
       "time": "13:00",
-      "date": "субота, 5 грудня",
+      "date": "Сьогодні, 5 грудня",
       "dateIso": "2026-12-05",
       "status": "Scheduled",
       "score": ""
@@ -134,7 +135,7 @@
       "away": "Епіцентр",
       "league": "УПЛ",
       "time": "13:00",
-      "date": "субота, 5 грудня",
+      "date": "Сьогодні, 5 грудня",
       "dateIso": "2026-12-05",
       "status": "Scheduled",
       "score": ""
@@ -206,6 +207,36 @@
       "time": "13:00",
       "date": "субота, 12 грудня",
       "dateIso": "2026-12-12",
+      "status": "Scheduled",
+      "score": ""
+    },
+    {
+      "home": "Верес Рівне",
+      "away": "ФК Харків",
+      "league": "УПЛ",
+      "time": "13:00",
+      "date": "неділя, 13 грудня",
+      "dateIso": "2026-12-13",
+      "status": "Scheduled",
+      "score": ""
+    },
+    {
+      "home": "Колос Ковалівка",
+      "away": "Зоря Луганськ",
+      "league": "УПЛ",
+      "time": "13:00",
+      "date": "неділя, 13 грудня",
+      "dateIso": "2026-12-13",
+      "status": "Scheduled",
+      "score": ""
+    },
+    {
+      "home": "Полісся Житомир",
+      "away": "Чорноморець Одеса",
+      "league": "УПЛ",
+      "time": "13:00",
+      "date": "неділя, 13 грудня",
+      "dateIso": "2026-12-13",
       "status": "Scheduled",
       "score": ""
     }
@@ -429,22 +460,22 @@
       "score": "3 - 0"
     },
     {
-      "home": "Еінтрачт Браунщвеіг",
-      "away": "Волфсбург",
+      "home": "Енергє Коттбус",
+      "away": "Osnabrück",
       "league": "Ліга націй УЄФА",
-      "time": "14:30",
-      "date": "неділя, 29 листопада",
-      "dateIso": "2026-11-29",
+      "time": "19:30",
+      "date": "пʼятниця, 4 грудня",
+      "dateIso": "2026-12-04",
       "status": "FT",
       "score": ""
     },
     {
-      "home": "Армініа Бєлефелд",
-      "away": "Dynamo Dresden",
+      "home": "Nürnberg",
+      "away": "Бочум",
       "league": "Ліга націй УЄФА",
-      "time": "19:30",
-      "date": "Сьогодні, 4 грудня",
-      "dateIso": "2026-12-04",
+      "time": "14:00",
+      "date": "Сьогодні, 5 грудня",
+      "dateIso": "2026-12-05",
       "status": "NS",
       "score": ""
     }
@@ -479,14 +510,14 @@
       "position": 1,
       "team": "Шахтар Донецьк",
       "emblem": "https://upl.ua/glide/uploads/1611/fMDO1b8zb6sMeeGDfV1bAKdJ2aQOgU1C.png?w=40&amp;h=40&amp;fit=contain&amp;s=aaa0644084e6fde89f37e3e7009994f1",
-      "played": 14,
+      "played": 15,
       "wins": 9,
-      "draws": 4,
+      "draws": 5,
       "losses": 1,
       "goalsFor": 23,
       "goalsAgainst": 6,
       "goalDifference": 17,
-      "points": 31
+      "points": 32
     },
     {
       "position": 2,
@@ -635,14 +666,14 @@
       "position": 13,
       "team": "Кривбас",
       "emblem": "https://upl.ua/glide/uploads/2207/6mgkU1zsv7XhBZVByQiuThlgR_N9robF.png?w=40&amp;h=40&amp;fit=contain&amp;s=9a113e0bf96d5f97237d2f8705cc5b7c",
-      "played": 12,
+      "played": 13,
       "wins": 2,
-      "draws": 4,
+      "draws": 5,
       "losses": 6,
       "goalsFor": 10,
       "goalsAgainst": 18,
       "goalDifference": -8,
-      "points": 10
+      "points": 11
     },
     {
       "position": 14,
