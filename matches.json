@@ -1,17 +1,6 @@
 {
   "УПЛ": [
     {
-      "home": "Кривбас",
-      "away": "ФК Харків",
-      "league": "УПЛ",
-      "time": "13:00",
-      "date": "середа, 25 листопада",
-      "dateIso": "2026-11-25",
-      "status": "Match Finished",
-      "score": "0 - 2",
-      "scoreUpdatedAt": "2026-11-26T15:07:06.688Z"
-    },
-    {
       "home": "Лівий Берег",
       "away": "Колос Ковалівка",
       "league": "УПЛ",
@@ -115,7 +104,7 @@
       "away": "Кривбас",
       "league": "УПЛ",
       "time": "18:00",
-      "date": "пʼятниця, 4 грудня",
+      "date": "Сьогодні, 4 грудня",
       "dateIso": "2026-12-04",
       "status": "Scheduled",
       "score": ""
@@ -199,108 +188,29 @@
       "dateIso": "2026-12-09",
       "status": "Scheduled",
       "score": ""
+    },
+    {
+      "home": "Лівий Берег",
+      "away": "Динамо Київ",
+      "league": "УПЛ",
+      "time": "13:00",
+      "date": "субота, 12 грудня",
+      "dateIso": "2026-12-12",
+      "status": "Scheduled",
+      "score": ""
+    },
+    {
+      "home": "ЛНЗ Черкаси",
+      "away": "Буковина Чернівці",
+      "league": "УПЛ",
+      "time": "13:00",
+      "date": "субота, 12 грудня",
+      "dateIso": "2026-12-12",
+      "status": "Scheduled",
+      "score": ""
     }
   ],
   "Ліга чемпіонів": [
-    {
-      "home": "Сабах",
-      "away": "Барселона",
-      "league": "Ліга чемпіонів",
-      "time": "19:45",
-      "date": "середа, 25 листопада",
-      "dateIso": "2026-11-25",
-      "status": "Match Finished",
-      "score": "1 - 4",
-      "scoreUpdatedAt": "2026-11-26T15:07:06.688Z"
-    },
-    {
-      "home": "Славія Прага",
-      "away": "Вільярреал",
-      "league": "Ліга чемпіонів",
-      "time": "19:45",
-      "date": "середа, 25 листопада",
-      "dateIso": "2026-11-25",
-      "status": "Match Finished",
-      "score": "0 - 1",
-      "scoreUpdatedAt": "2026-11-26T15:07:06.688Z"
-    },
-    {
-      "home": "Атлетіко",
-      "away": "Вікінг",
-      "league": "Ліга чемпіонів",
-      "time": "22:00",
-      "date": "середа, 25 листопада",
-      "dateIso": "2026-11-25",
-      "status": "Match Finished",
-      "score": "2 - 0",
-      "scoreUpdatedAt": "2026-11-26T15:07:06.688Z"
-    },
-    {
-      "home": "Брюгге",
-      "away": "Ліверпуль",
-      "league": "Ліга чемпіонів",
-      "time": "22:00",
-      "date": "середа, 25 листопада",
-      "dateIso": "2026-11-25",
-      "status": "Match Finished",
-      "score": "0 - 3",
-      "scoreUpdatedAt": "2026-11-26T15:07:06.688Z"
-    },
-    {
-      "home": "Інтер",
-      "away": "Штутгарт",
-      "league": "Ліга чемпіонів",
-      "time": "22:00",
-      "date": "середа, 25 листопада",
-      "dateIso": "2026-11-25",
-      "status": "Match Finished",
-      "score": "2 - 0",
-      "scoreUpdatedAt": "2026-11-26T15:07:06.688Z"
-    },
-    {
-      "home": "Лілль",
-      "away": "Баварія Мюнхен",
-      "league": "Ліга чемпіонів",
-      "time": "22:00",
-      "date": "середа, 25 листопада",
-      "dateIso": "2026-11-25",
-      "status": "Match Finished",
-      "score": "2 - 1",
-      "scoreUpdatedAt": "2026-11-26T15:07:06.688Z"
-    },
-    {
-      "home": "ПСЖ",
-      "away": "Рома",
-      "league": "Ліга чемпіонів",
-      "time": "22:00",
-      "date": "середа, 25 листопада",
-      "dateIso": "2026-11-25",
-      "status": "Match Finished",
-      "score": "2 - 2",
-      "scoreUpdatedAt": "2026-11-26T15:07:06.688Z"
-    },
-    {
-      "home": "Спортінг",
-      "away": "Манчестер Юнайтед",
-      "league": "Ліга чемпіонів",
-      "time": "22:00",
-      "date": "середа, 25 листопада",
-      "dateIso": "2026-11-25",
-      "status": "Match Finished",
-      "score": "2 - 2",
-      "scoreUpdatedAt": "2026-11-26T15:07:06.688Z"
-    },
-    {
-      "home": "Шахтар Донецьк",
-      "away": "Фенербахче",
-      "league": "Ліга чемпіонів",
-      "time": "22:00",
-      "date": "середа, 25 листопада",
-      "dateIso": "2026-11-25",
-      "status": "Match Finished",
-      "score": "0 - 1",
-      "scoreUpdatedAt": "2026-11-26T15:07:06.688Z"
-    },
     {
       "home": "Вікінг",
       "away": "Феєнорд",
@@ -533,7 +443,7 @@
       "away": "Dynamo Dresden",
       "league": "Ліга націй УЄФА",
       "time": "19:30",
-      "date": "пʼятниця, 4 грудня",
+      "date": "Сьогодні, 4 грудня",
       "dateIso": "2026-12-04",
       "status": "NS",
       "score": ""
