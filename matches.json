@@ -108,7 +108,7 @@
       "dateIso": "2026-12-04",
       "status": "Match Finished",
       "score": "0 - 0",
-      "scoreUpdatedAt": "2026-12-05T12:41:36.315Z"
+      "scoreUpdatedAt": "2026-12-05T20:53:56.892Z"
     },
     {
       "home": "Карпати Львів",
@@ -117,9 +117,9 @@
       "time": "13:00",
       "date": "Сьогодні, 5 грудня",
       "dateIso": "2026-12-05",
-      "status": "Live",
+      "status": "Match Finished",
       "score": "1 - 0",
-      "scoreUpdatedAt": "2026-12-05T12:41:36.315Z"
+      "scoreUpdatedAt": "2026-12-05T20:53:56.892Z"
     },
     {
       "home": "ЛНЗ Черкаси",
@@ -128,9 +128,9 @@
       "time": "13:00",
       "date": "Сьогодні, 5 грудня",
       "dateIso": "2026-12-05",
-      "status": "Live",
-      "score": "3 - 0",
-      "scoreUpdatedAt": "2026-12-05T12:41:36.315Z"
+      "status": "Match Finished",
+      "score": "4 - 0",
+      "scoreUpdatedAt": "2026-12-05T20:53:56.892Z"
     },
     {
       "home": "Полісся Житомир",
@@ -139,9 +139,9 @@
       "time": "13:00",
       "date": "Сьогодні, 5 грудня",
       "dateIso": "2026-12-05",
-      "status": "Live",
-      "score": "4 - 0",
-      "scoreUpdatedAt": "2026-12-05T12:41:36.315Z"
+      "status": "Match Finished",
+      "score": "6 - 0",
+      "scoreUpdatedAt": "2026-12-05T20:53:56.892Z"
     },
     {
       "home": "Динамо Київ",
@@ -489,6 +489,16 @@
       "time": "21:30",
       "date": "Сьогодні, 5 грудня",
       "dateIso": "2026-12-05",
+      "status": "2H",
+      "score": "0 - 2"
+    },
+    {
+      "home": "Волфсбург",
+      "away": "Магдебург",
+      "league": "Ліга націй УЄФА",
+      "time": "14:30",
+      "date": "неділя, 6 грудня",
+      "dateIso": "2026-12-06",
       "status": "NS",
       "score": ""
     }
@@ -527,9 +537,9 @@
       "wins": 10,
       "draws": 3,
       "losses": 1,
-      "goalsFor": 31,
+      "goalsFor": 33,
       "goalsAgainst": 10,
-      "goalDifference": 21,
+      "goalDifference": 23,
       "points": 33
     },
     {
@@ -592,9 +602,9 @@
       "wins": 7,
       "draws": 4,
       "losses": 3,
-      "goalsFor": 18,
+      "goalsFor": 19,
       "goalsAgainst": 11,
-      "goalDifference": 7,
+      "goalDifference": 8,
       "points": 25
     },
     {
@@ -632,8 +642,8 @@
       "draws": 3,
       "losses": 6,
       "goalsFor": 15,
-      "goalsAgainst": 19,
-      "goalDifference": -4,
+      "goalsAgainst": 20,
+      "goalDifference": -5,
       "points": 15
     },
     {
@@ -658,8 +668,8 @@
       "draws": 4,
       "losses": 8,
       "goalsFor": 12,
-      "goalsAgainst": 22,
-      "goalDifference": -10,
+      "goalsAgainst": 24,
+      "goalDifference": -12,
       "points": 13
     },
     {
