@@ -108,7 +108,7 @@
       "dateIso": "2026-12-05",
       "status": "Match Finished",
       "score": "1 - 0",
-      "scoreUpdatedAt": "2026-12-06T09:38:48.518Z"
+      "scoreUpdatedAt": "2026-12-06T18:12:18.329Z"
     },
     {
       "home": "ЛНЗ Черкаси",
@@ -119,7 +119,7 @@
       "dateIso": "2026-12-05",
       "status": "Match Finished",
       "score": "4 - 0",
-      "scoreUpdatedAt": "2026-12-06T09:38:48.518Z"
+      "scoreUpdatedAt": "2026-12-06T18:12:18.329Z"
     },
     {
       "home": "Полісся Житомир",
@@ -130,7 +130,7 @@
       "dateIso": "2026-12-05",
       "status": "Match Finished",
       "score": "6 - 0",
-      "scoreUpdatedAt": "2026-12-06T09:38:48.518Z"
+      "scoreUpdatedAt": "2026-12-06T18:12:18.329Z"
     },
     {
       "home": "Динамо Київ",
@@ -139,8 +139,9 @@
       "time": "13:00",
       "date": "Сьогодні, 6 грудня",
       "dateIso": "2026-12-06",
-      "status": "Scheduled",
-      "score": ""
+      "status": "Match Finished",
+      "score": "2 - 0",
+      "scoreUpdatedAt": "2026-12-06T18:12:18.329Z"
     },
     {
       "home": "Буковина Чернівці",
@@ -149,8 +150,9 @@
       "time": "15:30",
       "date": "Сьогодні, 6 грудня",
       "dateIso": "2026-12-06",
-      "status": "Scheduled",
-      "score": ""
+      "status": "Match Finished",
+      "score": "2 - 1",
+      "scoreUpdatedAt": "2026-12-06T18:12:18.329Z"
     },
     {
       "home": "Верес Рівне",
@@ -482,22 +484,32 @@
       "score": "0 - 1"
     },
     {
-      "home": "Hannover 96",
-      "away": "Hертhа",
-      "league": "Ліга націй УЄФА",
-      "time": "21:30",
-      "date": "субота, 5 грудня",
-      "dateIso": "2026-12-05",
-      "status": "FT",
-      "score": "0 - 2"
-    },
-    {
       "home": "Волфсбург",
       "away": "Магдебург",
       "league": "Ліга націй УЄФА",
       "time": "14:30",
       "date": "Сьогодні, 6 грудня",
       "dateIso": "2026-12-06",
+      "status": "NS",
+      "score": ""
+    },
+    {
+      "home": "Ст Паулі",
+      "away": "Hеіденhеім",
+      "league": "Ліга націй УЄФА",
+      "time": "14:30",
+      "date": "Сьогодні, 6 грудня",
+      "dateIso": "2026-12-06",
+      "status": "FT",
+      "score": ""
+    },
+    {
+      "home": "Магдебург",
+      "away": "Nürnberg",
+      "league": "Ліга націй УЄФА",
+      "time": "19:30",
+      "date": "пʼятниця, 11 грудня",
+      "dateIso": "2026-12-11",
       "status": "NS",
       "score": ""
     }
@@ -558,14 +570,14 @@
       "position": 3,
       "team": "Динамо Київ",
       "emblem": "https://upl.ua/glide/uploads/2507/M2UkQxtEVWCT7XYedPmC7Gay7EJo7dG5.png?w=40&amp;h=40&amp;fit=contain&amp;s=ca2864a973760b2f6d176529c362f616",
-      "played": 13,
-      "wins": 8,
+      "played": 14,
+      "wins": 9,
       "draws": 2,
       "losses": 3,
-      "goalsFor": 20,
+      "goalsFor": 22,
       "goalsAgainst": 13,
-      "goalDifference": 7,
-      "points": 26
+      "goalDifference": 9,
+      "points": 29
     },
     {
       "position": 4,
@@ -584,13 +596,13 @@
       "position": 5,
       "team": "ФК Харків",
       "emblem": "https://upl.ua/glide/uploads/2606/meGPAp1fX8JS2W9XM_T66tNoZ1JvvIpO.png?w=40&amp;h=40&amp;fit=contain&amp;s=79fde3060b3023729345b166526724bc",
-      "played": 12,
+      "played": 13,
       "wins": 8,
       "draws": 1,
-      "losses": 3,
+      "losses": 4,
       "goalsFor": 23,
-      "goalsAgainst": 11,
-      "goalDifference": 12,
+      "goalsAgainst": 13,
+      "goalDifference": 10,
       "points": 25
     },
     {
@@ -608,6 +620,19 @@
     },
     {
       "position": 7,
+      "team": "Буковина Чернівці",
+      "emblem": "https://upl.ua/glide/uploads/2506/CqDpD5arb5w2OZTmf9yASyEZbqGDtEhe.png?w=40&amp;h=40&amp;fit=contain&amp;s=4f68ea0994f5a828485470095f5052e0",
+      "played": 15,
+      "wins": 4,
+      "draws": 8,
+      "losses": 3,
+      "goalsFor": 16,
+      "goalsAgainst": 15,
+      "goalDifference": 1,
+      "points": 20
+    },
+    {
+      "position": 8,
       "team": "Зоря Луганськ",
       "emblem": "https://upl.ua/glide/uploads/2302/33o6ntOLp_iVUKYHr2DigOuTjeXp34iH.png?w=40&amp;h=40&amp;fit=contain&amp;s=9b3e84a7fa8d96959c0a8928005724c0",
       "played": 14,
@@ -618,19 +643,6 @@
       "goalsAgainst": 16,
       "goalDifference": -2,
       "points": 19
-    },
-    {
-      "position": 8,
-      "team": "Буковина Чернівці",
-      "emblem": "https://upl.ua/glide/uploads/2506/CqDpD5arb5w2OZTmf9yASyEZbqGDtEhe.png?w=40&amp;h=40&amp;fit=contain&amp;s=4f68ea0994f5a828485470095f5052e0",
-      "played": 14,
-      "wins": 3,
-      "draws": 8,
-      "losses": 3,
-      "goalsFor": 14,
-      "goalsAgainst": 14,
-      "goalDifference": 0,
-      "points": 17
     },
     {
       "position": 9,
@@ -675,13 +687,13 @@
       "position": 12,
       "team": "Чорноморець Одеса",
       "emblem": "https://upl.ua/glide/uploads/1611/2gohsLQhqNZedAdq9hAcU6mPV2uqmQ9K.png?w=40&amp;h=40&amp;fit=contain&amp;s=614dc44a936fa84f2deab3378612e5cc",
-      "played": 13,
+      "played": 14,
       "wins": 3,
       "draws": 3,
-      "losses": 7,
-      "goalsFor": 10,
-      "goalsAgainst": 14,
-      "goalDifference": -4,
+      "losses": 8,
+      "goalsFor": 11,
+      "goalsAgainst": 16,
+      "goalDifference": -5,
       "points": 12
     },
     {
