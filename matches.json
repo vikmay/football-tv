@@ -108,7 +108,7 @@
       "dateIso": "2026-12-07",
       "status": "Match Finished",
       "score": "3 - 2",
-      "scoreUpdatedAt": "2026-12-08T07:05:08.424Z"
+      "scoreUpdatedAt": "2026-12-08T19:27:35.434Z"
     },
     {
       "home": "Зоря Луганськ",
@@ -119,7 +119,7 @@
       "dateIso": "2026-12-07",
       "status": "Match Finished",
       "score": "3 - 0",
-      "scoreUpdatedAt": "2026-12-08T07:05:08.424Z"
+      "scoreUpdatedAt": "2026-12-08T19:27:35.434Z"
     },
     {
       "home": "Колос Ковалівка",
@@ -172,16 +172,6 @@
       "score": ""
     },
     {
-      "home": "Лівий Берег",
-      "away": "Динамо Київ",
-      "league": "УПЛ",
-      "time": "13:00",
-      "date": "неділя, 13 грудня",
-      "dateIso": "2026-12-13",
-      "status": "Scheduled",
-      "score": ""
-    },
-    {
       "home": "Оболонь Київ",
       "away": "Епіцентр",
       "league": "УПЛ",
@@ -210,8 +200,9 @@
       "time": "19:45",
       "date": "Сьогодні, 8 грудня",
       "dateIso": "2026-12-08",
-      "status": "Scheduled",
-      "score": ""
+      "status": "Live",
+      "score": "3 - 1",
+      "scoreUpdatedAt": "2026-12-08T19:27:35.434Z"
     },
     {
       "home": "Вільярреал",
@@ -220,8 +211,9 @@
       "time": "19:45",
       "date": "Сьогодні, 8 грудня",
       "dateIso": "2026-12-08",
-      "status": "Scheduled",
-      "score": ""
+      "status": "Live",
+      "score": "3 - 2",
+      "scoreUpdatedAt": "2026-12-08T19:27:35.434Z"
     },
     {
       "home": "Аек",
