@@ -1,28 +1,6 @@
 {
   "УПЛ": [
     {
-      "home": "Кудрівка",
-      "away": "ФК Харків",
-      "league": "УПЛ",
-      "time": "13:00",
-      "date": "понеділок, 30 листопада",
-      "dateIso": "2026-11-30",
-      "status": "Match Finished",
-      "score": "2 - 2",
-      "scoreUpdatedAt": "2026-12-01T10:58:48.876Z"
-    },
-    {
-      "home": "Шахтар Донецьк",
-      "away": "Буковина Чернівці",
-      "league": "УПЛ",
-      "time": "18:00",
-      "date": "понеділок, 30 листопада",
-      "dateIso": "2026-11-30",
-      "status": "Match Finished",
-      "score": "0 - 0",
-      "scoreUpdatedAt": "2026-12-01T10:58:48.876Z"
-    },
-    {
       "home": "Динамо Київ",
       "away": "Лівий Берег",
       "league": "УПЛ",
@@ -126,7 +104,7 @@
       "away": "Полісся Житомир",
       "league": "УПЛ",
       "time": "13:00",
-      "date": "середа, 9 грудня",
+      "date": "Сьогодні, 9 грудня",
       "dateIso": "2026-12-09",
       "status": "Scheduled",
       "score": ""
@@ -198,99 +176,106 @@
       "away": "Феєнорд",
       "league": "Ліга чемпіонів",
       "time": "19:45",
-      "date": "Сьогодні, 8 грудня",
+      "date": "вівторок, 8 грудня",
       "dateIso": "2026-12-08",
-      "status": "Live",
-      "score": "3 - 1",
-      "scoreUpdatedAt": "2026-12-08T19:27:35.434Z"
+      "status": "Match Finished",
+      "score": "3 - 2",
+      "scoreUpdatedAt": "2026-12-09T04:12:27.977Z"
     },
     {
       "home": "Вільярреал",
       "away": "Сабах",
       "league": "Ліга чемпіонів",
       "time": "19:45",
-      "date": "Сьогодні, 8 грудня",
+      "date": "вівторок, 8 грудня",
       "dateIso": "2026-12-08",
-      "status": "Live",
-      "score": "3 - 2",
-      "scoreUpdatedAt": "2026-12-08T19:27:35.434Z"
+      "status": "Match Finished",
+      "score": "4 - 2",
+      "scoreUpdatedAt": "2026-12-09T04:12:27.977Z"
     },
     {
       "home": "Аек",
       "away": "Галатасарай",
       "league": "Ліга чемпіонів",
       "time": "22:00",
-      "date": "Сьогодні, 8 грудня",
+      "date": "вівторок, 8 грудня",
       "dateIso": "2026-12-08",
-      "status": "Scheduled",
-      "score": ""
+      "status": "Match Finished",
+      "score": "3 - 3",
+      "scoreUpdatedAt": "2026-12-09T04:12:27.977Z"
     },
     {
       "home": "Астон Вілла",
       "away": "ПСЖ",
       "league": "Ліга чемпіонів",
       "time": "22:00",
-      "date": "Сьогодні, 8 грудня",
+      "date": "вівторок, 8 грудня",
       "dateIso": "2026-12-08",
-      "status": "Scheduled",
-      "score": ""
+      "status": "Match Finished",
+      "score": "1 - 1",
+      "scoreUpdatedAt": "2026-12-09T04:12:27.977Z"
     },
     {
       "home": "Баварія Мюнхен",
       "away": "Славія Прага",
       "league": "Ліга чемпіонів",
       "time": "22:00",
-      "date": "Сьогодні, 8 грудня",
+      "date": "вівторок, 8 грудня",
       "dateIso": "2026-12-08",
-      "status": "Scheduled",
-      "score": ""
+      "status": "Match Finished",
+      "score": "3 - 5",
+      "scoreUpdatedAt": "2026-12-09T04:12:27.977Z"
     },
     {
       "home": "Барселона",
       "away": "Манчестер Сіті",
       "league": "Ліга чемпіонів",
       "time": "22:00",
-      "date": "Сьогодні, 8 грудня",
+      "date": "вівторок, 8 грудня",
       "dateIso": "2026-12-08",
-      "status": "Scheduled",
-      "score": ""
+      "status": "Match Finished",
+      "score": "2 - 1",
+      "scoreUpdatedAt": "2026-12-09T04:12:27.977Z"
     },
     {
       "home": "Манчестер Юнайтед",
       "away": "РБ Лейпциг",
       "league": "Ліга чемпіонів",
       "time": "22:00",
-      "date": "Сьогодні, 8 грудня",
+      "date": "вівторок, 8 грудня",
       "dateIso": "2026-12-08",
-      "status": "Scheduled",
-      "score": ""
+      "status": "Match Finished",
+      "score": "1 - 1",
+      "scoreUpdatedAt": "2026-12-09T04:12:27.977Z"
     },
     {
       "home": "Наполі",
       "away": "Брюгге",
       "league": "Ліга чемпіонів",
       "time": "22:00",
-      "date": "Сьогодні, 8 грудня",
+      "date": "вівторок, 8 грудня",
       "dateIso": "2026-12-08",
-      "status": "Scheduled",
-      "score": ""
+      "status": "Match Finished",
+      "score": "2 - 1",
+      "scoreUpdatedAt": "2026-12-09T04:12:27.977Z"
     },
     {
       "home": "Рома",
       "away": "Спортінг",
       "league": "Ліга чемпіонів",
       "time": "22:00",
-      "date": "Сьогодні, 8 грудня",
+      "date": "вівторок, 8 грудня",
       "dateIso": "2026-12-08",
-      "status": "Scheduled",
-      "score": ""
+      "status": "Match Finished",
+      "score": "0 - 0",
+      "scoreUpdatedAt": "2026-12-09T04:12:27.977Z"
     },
     {
       "home": "Бетіс",
       "away": "Комо",
       "league": "Ліга чемпіонів",
       "time": "19:45",
-      "date": "середа, 9 грудня",
+      "date": "Сьогодні, 9 грудня",
       "dateIso": "2026-12-09",
       "status": "Scheduled",
       "score": ""
@@ -300,7 +285,7 @@
       "away": "Шахтар Донецьк",
       "league": "Ліга чемпіонів",
       "time": "19:45",
-      "date": "середа, 9 грудня",
+      "date": "Сьогодні, 9 грудня",
       "dateIso": "2026-12-09",
       "status": "Scheduled",
       "score": ""
@@ -310,7 +295,7 @@
       "away": "Реал Мадрид",
       "league": "Ліга чемпіонів",
       "time": "22:00",
-      "date": "середа, 9 грудня",
+      "date": "Сьогодні, 9 грудня",
       "dateIso": "2026-12-09",
       "status": "Scheduled",
       "score": ""
@@ -320,7 +305,7 @@
       "away": "Інтер",
       "league": "Ліга чемпіонів",
       "time": "22:00",
-      "date": "середа, 9 грудня",
+      "date": "Сьогодні, 9 грудня",
       "dateIso": "2026-12-09",
       "status": "Scheduled",
       "score": ""
@@ -330,7 +315,7 @@
       "away": "Буде/Глімт",
       "league": "Ліга чемпіонів",
       "time": "22:00",
-      "date": "середа, 9 грудня",
+      "date": "Сьогодні, 9 грудня",
       "dateIso": "2026-12-09",
       "status": "Scheduled",
       "score": ""
@@ -340,7 +325,7 @@
       "away": "Фенербахче",
       "league": "Ліга чемпіонів",
       "time": "22:00",
-      "date": "середа, 9 грудня",
+      "date": "Сьогодні, 9 грудня",
       "dateIso": "2026-12-09",
       "status": "Scheduled",
       "score": ""
@@ -350,7 +335,7 @@
       "away": "Порту",
       "league": "Ліга чемпіонів",
       "time": "22:00",
-      "date": "середа, 9 грудня",
+      "date": "Сьогодні, 9 грудня",
       "dateIso": "2026-12-09",
       "status": "Scheduled",
       "score": ""
@@ -360,7 +345,7 @@
       "away": "Атлетіко",
       "league": "Ліга чемпіонів",
       "time": "22:00",
-      "date": "середа, 9 грудня",
+      "date": "Сьогодні, 9 грудня",
       "dateIso": "2026-12-09",
       "status": "Scheduled",
       "score": ""
@@ -370,7 +355,7 @@
       "away": "Лілль",
       "league": "Ліга чемпіонів",
       "time": "22:00",
-      "date": "середа, 9 грудня",
+      "date": "Сьогодні, 9 грудня",
       "dateIso": "2026-12-09",
       "status": "Scheduled",
       "score": ""
