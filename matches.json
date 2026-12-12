@@ -1,17 +1,6 @@
 {
   "УПЛ": [
     {
-      "home": "Шахтар Донецьк",
-      "away": "Кривбас",
-      "league": "УПЛ",
-      "time": "18:00",
-      "date": "пʼятниця, 4 грудня",
-      "dateIso": "2026-12-04",
-      "status": "Match Finished",
-      "score": "0 - 0",
-      "scoreUpdatedAt": "2026-12-05T20:53:56.892Z"
-    },
-    {
       "home": "Карпати Львів",
       "away": "Оболонь Київ",
       "league": "УПЛ",
@@ -126,17 +115,29 @@
       "away": "Буковина Чернівці",
       "league": "УПЛ",
       "time": "13:00",
-      "date": "Сьогодні, 12 грудня",
+      "date": "субота, 12 грудня",
       "dateIso": "2026-12-12",
-      "status": "Scheduled",
-      "score": ""
+      "status": "Match Finished",
+      "score": "2 - 1",
+      "scoreUpdatedAt": "2026-12-12T22:46:44.232Z"
+    },
+    {
+      "home": "Динамо Київ",
+      "away": "Лівий Берег",
+      "league": "УПЛ",
+      "time": "13:00",
+      "date": "субота, 12 грудня",
+      "dateIso": "2026-12-12",
+      "status": "Match Finished",
+      "score": "1 - 0",
+      "scoreUpdatedAt": "2026-12-12T22:46:44.232Z"
     },
     {
       "home": "Верес Рівне",
       "away": "ФК Харків",
       "league": "УПЛ",
       "time": "13:00",
-      "date": "неділя, 13 грудня",
+      "date": "Сьогодні, 13 грудня",
       "dateIso": "2026-12-13",
       "status": "Scheduled",
       "score": ""
@@ -146,7 +147,7 @@
       "away": "Зоря Луганськ",
       "league": "УПЛ",
       "time": "13:00",
-      "date": "неділя, 13 грудня",
+      "date": "Сьогодні, 13 грудня",
       "dateIso": "2026-12-13",
       "status": "Scheduled",
       "score": ""
@@ -156,7 +157,7 @@
       "away": "Чорноморець Одеса",
       "league": "УПЛ",
       "time": "13:00",
-      "date": "неділя, 13 грудня",
+      "date": "Сьогодні, 13 грудня",
       "dateIso": "2026-12-13",
       "status": "Scheduled",
       "score": ""
@@ -398,22 +399,22 @@
       "score": "0 - 1"
     },
     {
-      "home": "Армініа Бєлефелд",
-      "away": "Каісерслаутерн",
+      "home": "Dynamo Dresden",
+      "away": "Енергє Коттбус",
       "league": "Ліга націй УЄФА",
-      "time": "19:30",
-      "date": "пʼятниця, 11 грудня",
-      "dateIso": "2026-12-11",
+      "time": "21:30",
+      "date": "субота, 12 грудня",
+      "dateIso": "2026-12-12",
       "status": "FT",
       "score": ""
     },
     {
-      "home": "Hертhа",
-      "away": "Дармстадт",
+      "home": "Бочум",
+      "away": "Hеіденhеім",
       "league": "Ліга націй УЄФА",
-      "time": "14:00",
-      "date": "Сьогодні, 12 грудня",
-      "dateIso": "2026-12-12",
+      "time": "14:30",
+      "date": "Сьогодні, 13 грудня",
+      "dateIso": "2026-12-13",
       "status": "NS",
       "score": ""
     }
@@ -453,14 +454,14 @@
       "position": 3,
       "team": "Динамо Київ",
       "emblem": "https://upl.ua/glide/uploads/2507/M2UkQxtEVWCT7XYedPmC7Gay7EJo7dG5.png?w=40&amp;h=40&amp;fit=contain&amp;s=ca2864a973760b2f6d176529c362f616",
-      "played": 14,
-      "wins": 9,
+      "played": 15,
+      "wins": 10,
       "draws": 2,
       "losses": 3,
-      "goalsFor": 22,
+      "goalsFor": 23,
       "goalsAgainst": 13,
-      "goalDifference": 9,
-      "points": 29
+      "goalDifference": 10,
+      "points": 32
     },
     {
       "position": 4,
@@ -477,6 +478,19 @@
     },
     {
       "position": 5,
+      "team": "ЛНЗ Черкаси",
+      "emblem": "https://upl.ua/glide/uploads/2306/nRhjQV77UW6NOGfGDv97PKgjn-Y-idb_.png?w=40&amp;h=40&amp;fit=contain&amp;s=9fad9cfc1c45881659fd7a385adc1789",
+      "played": 15,
+      "wins": 8,
+      "draws": 4,
+      "losses": 3,
+      "goalsFor": 21,
+      "goalsAgainst": 12,
+      "goalDifference": 9,
+      "points": 28
+    },
+    {
+      "position": 6,
       "team": "ФК Харків",
       "emblem": "https://upl.ua/glide/uploads/2606/meGPAp1fX8JS2W9XM_T66tNoZ1JvvIpO.png?w=40&amp;h=40&amp;fit=contain&amp;s=79fde3060b3023729345b166526724bc",
       "played": 14,
@@ -486,19 +500,6 @@
       "goalsFor": 24,
       "goalsAgainst": 15,
       "goalDifference": 9,
-      "points": 25
-    },
-    {
-      "position": 6,
-      "team": "ЛНЗ Черкаси",
-      "emblem": "https://upl.ua/glide/uploads/2306/nRhjQV77UW6NOGfGDv97PKgjn-Y-idb_.png?w=40&amp;h=40&amp;fit=contain&amp;s=9fad9cfc1c45881659fd7a385adc1789",
-      "played": 14,
-      "wins": 7,
-      "draws": 4,
-      "losses": 3,
-      "goalsFor": 19,
-      "goalsAgainst": 11,
-      "goalDifference": 8,
       "points": 25
     },
     {
@@ -518,13 +519,13 @@
       "position": 8,
       "team": "Буковина Чернівці",
       "emblem": "https://upl.ua/glide/uploads/2506/CqDpD5arb5w2OZTmf9yASyEZbqGDtEhe.png?w=40&amp;h=40&amp;fit=contain&amp;s=4f68ea0994f5a828485470095f5052e0",
-      "played": 15,
+      "played": 16,
       "wins": 4,
       "draws": 8,
-      "losses": 3,
-      "goalsFor": 16,
-      "goalsAgainst": 15,
-      "goalDifference": 1,
+      "losses": 4,
+      "goalsFor": 17,
+      "goalsAgainst": 17,
+      "goalDifference": 0,
       "points": 20
     },
     {
@@ -544,13 +545,13 @@
       "position": 10,
       "team": "Лівий Берег",
       "emblem": "https://upl.ua/glide/uploads/2408/vvNsJkwoYH9dLIY1-dLRD0Dqpd3X4EmM.png?w=40&amp;h=40&amp;fit=contain&amp;s=a45154e2ede08d9dbdbd1b56bceb480c",
-      "played": 14,
+      "played": 15,
       "wins": 2,
       "draws": 7,
-      "losses": 5,
+      "losses": 6,
       "goalsFor": 11,
-      "goalsAgainst": 16,
-      "goalDifference": -5,
+      "goalsAgainst": 17,
+      "goalDifference": -6,
       "points": 13
     },
     {
