@@ -196,8 +196,7 @@
                 border: 1px solid #2a2a2a;
                 border-radius: 12px;
                 background: #121212;
-                overflow-x: auto;
-                -webkit-overflow-scrolling: touch;
+                overflow: hidden;
             }
 
             .standings__table {
@@ -263,6 +262,8 @@
                 vertical-align: middle;
                 overflow: hidden;
                 font-size: 19px;
+                font-variant-numeric: tabular-nums;
+                white-space: nowrap;
             }
 
             .standings__table tr:last-child td {
@@ -429,7 +430,6 @@
                 }
 
                 .standings__table {
-                    min-width: 460px;
                     font-size: 13px;
                 }
 
@@ -452,14 +452,14 @@
                 }
 
                 .standings__table col.standings__col--team {
-                    width: 38%;
+                    width: 36%;
                 }
 
                 .standings__table col.standings__col--played,
                 .standings__table col.standings__col--wins,
                 .standings__table col.standings__col--draws,
                 .standings__table col.standings__col--losses {
-                    width: 6%;
+                    width: 6.5%;
                 }
 
                 .standings__table col.standings__col--goals {
@@ -531,8 +531,8 @@
                 }
 
                 .standings {
-                    margin: 18px 6px 12px;
-                    padding: 10px 6px 8px;
+                    margin: 16px 4px 12px;
+                    padding: 10px 4px 8px;
                 }
 
                 .standings__title {
@@ -541,54 +541,122 @@
                 }
 
                 .standings__table {
-                    min-width: 440px;
-                    font-size: 12px;
+                    font-size: 11.5px;
                 }
 
                 .standings__table th,
                 .standings__table td {
-                    padding: 6px 3px;
-                    font-size: 12px;
+                    padding: 6px 2px;
+                    font-size: 11.5px;
                 }
 
                 .standings__table th {
                     font-size: 10px;
+                    letter-spacing: 0.02em;
+                }
+
+                .standings__table col.standings__col--rank {
+                    width: 6%;
+                }
+
+                .standings__table col.standings__col--team {
+                    width: 35%;
+                }
+
+                .standings__table col.standings__col--played,
+                .standings__table col.standings__col--wins,
+                .standings__table col.standings__col--draws,
+                .standings__table col.standings__col--losses {
+                    width: 6.5%;
+                }
+
+                .standings__table col.standings__col--goals {
+                    width: 14%;
+                }
+
+                .standings__table col.standings__col--difference {
+                    width: 9.5%;
+                }
+
+                .standings__table col.standings__col--points {
+                    width: 9.5%;
+                }
+
+                .standings__table th:nth-child(2),
+                .standings__table td:nth-child(2) {
+                    padding-left: 6px;
+                    padding-right: 2px;
                 }
 
                 .standings__team-cell {
-                    font-size: 12px;
+                    font-size: 11.5px;
                 }
 
                 .standings__points-cell {
-                    font-size: 13px;
+                    font-size: 12.5px;
                 }
             }
 
             @media (max-width: 420px) {
                 .standings {
-                    margin-left: 4px;
-                    margin-right: 4px;
-                    padding-left: 4px;
-                    padding-right: 4px;
+                    margin: 14px 4px 10px;
+                    padding: 8px 4px 8px;
                 }
 
                 .standings__table {
-                    min-width: 420px;
-                    font-size: 11.5px;
+                    font-size: 11px;
                 }
 
                 .standings__table th,
                 .standings__table td {
-                    padding: 5px 2px;
-                    font-size: 11.5px;
+                    padding: 5px 1px;
+                    font-size: 11px;
                 }
 
                 .standings__table th {
-                    font-size: 10px;
+                    font-size: 9.5px;
+                    letter-spacing: 0;
+                }
+
+                .standings__table col.standings__col--rank {
+                    width: 6%;
+                }
+
+                .standings__table col.standings__col--team {
+                    width: 33%;
+                }
+
+                .standings__table col.standings__col--played,
+                .standings__table col.standings__col--wins,
+                .standings__table col.standings__col--draws,
+                .standings__table col.standings__col--losses {
+                    width: 7%;
+                }
+
+                .standings__table col.standings__col--goals {
+                    width: 14%;
+                }
+
+                .standings__table col.standings__col--difference {
+                    width: 9.5%;
+                }
+
+                .standings__table col.standings__col--points {
+                    width: 9.5%;
+                }
+
+                .standings__table th:nth-child(2),
+                .standings__table td:nth-child(2) {
+                    padding-left: 4px;
+                    padding-right: 2px;
                 }
 
                 .standings__team-cell {
-                    font-size: 11.5px;
+                    font-size: 11px;
+                }
+
+                .standings__points-cell {
+                    font-size: 12px;
                 }
             }
 
