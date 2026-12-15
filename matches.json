@@ -1,28 +1,6 @@
 {
   "УПЛ": [
     {
-      "home": "Динамо Київ",
-      "away": "ФК Харків",
-      "league": "УПЛ",
-      "time": "13:00",
-      "date": "неділя, 6 грудня",
-      "dateIso": "2026-12-06",
-      "status": "Match Finished",
-      "score": "2 - 0",
-      "scoreUpdatedAt": "2026-12-07T21:09:15.046Z"
-    },
-    {
-      "home": "Буковина Чернівці",
-      "away": "Чорноморець Одеса",
-      "league": "УПЛ",
-      "time": "15:30",
-      "date": "неділя, 6 грудня",
-      "dateIso": "2026-12-06",
-      "status": "Match Finished",
-      "score": "2 - 1",
-      "scoreUpdatedAt": "2026-12-07T21:09:15.046Z"
-    },
-    {
       "home": "Верес Рівне",
       "away": "Лівий Берег",
       "league": "УПЛ",
@@ -137,21 +115,22 @@
       "away": "Епіцентр",
       "league": "УПЛ",
       "time": "13:00",
-      "date": "Сьогодні, 14 грудня",
+      "date": "понеділок, 14 грудня",
       "dateIso": "2026-12-14",
       "status": "Match Finished",
       "score": "3 - 1",
-      "scoreUpdatedAt": "2026-12-14T15:52:02.046Z"
+      "scoreUpdatedAt": "2026-12-15T12:15:50.049Z"
     },
     {
       "home": "Карпати Львів",
       "away": "Кривбас",
       "league": "УПЛ",
       "time": "18:00",
-      "date": "Сьогодні, 14 грудня",
+      "date": "понеділок, 14 грудня",
       "dateIso": "2026-12-14",
-      "status": "Scheduled",
-      "score": ""
+      "status": "Match Finished",
+      "score": "2 - 2",
+      "scoreUpdatedAt": "2026-12-15T12:15:50.049Z"
     }
   ],
   "Ліга чемпіонів": [
@@ -428,14 +407,14 @@
       "position": 4,
       "team": "Карпати Львів",
       "emblem": "https://upl.ua/glide/uploads/2306/mpbOyupJlai6xwtN3kYTCNLwWs9-D1aV.png?w=40&amp;h=40&amp;fit=contain&amp;s=b74d9c8e08e08030c6139ccd4a270f24",
-      "played": 15,
+      "played": 16,
       "wins": 8,
-      "draws": 5,
+      "draws": 6,
       "losses": 2,
-      "goalsFor": 27,
-      "goalsAgainst": 10,
+      "goalsFor": 29,
+      "goalsAgainst": 12,
       "goalDifference": 17,
-      "points": 29
+      "points": 30
     },
     {
       "position": 5,
@@ -571,14 +550,14 @@
       "position": 15,
       "team": "Кривбас",
       "emblem": "https://upl.ua/glide/uploads/2207/6mgkU1zsv7XhBZVByQiuThlgR_N9robF.png?w=40&amp;h=40&amp;fit=contain&amp;s=9a113e0bf96d5f97237d2f8705cc5b7c",
-      "played": 14,
+      "played": 15,
       "wins": 2,
-      "draws": 5,
+      "draws": 6,
       "losses": 7,
-      "goalsFor": 10,
-      "goalsAgainst": 20,
+      "goalsFor": 12,
+      "goalsAgainst": 22,
       "goalDifference": -10,
-      "points": 11
+      "points": 12
     },
     {
       "position": 16,
