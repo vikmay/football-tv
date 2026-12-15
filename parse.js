@@ -1,30 +1,34 @@
 const fs = require("fs");
-const { isLiveStatus } = require("./match-status.js");
+const { isLiveStatus, isLiveMatch, isFinishedStatus } = require("./match-status.js");
 
 
 /**
  * Fetch matches for both leagues.
  * Strategy:
  * - UPL: Flashscore.ua fixtures + results; official calendar as backup
- * - Champions League: TheSportsDB recent past + upcoming events, with fallback for missing matches
+ * - Champions League: Flashscore.ua + TheSportsDB fallback
  * - Extra competitions: Ukrainian clubs in European cups + Ukraine national team in international competitions
  * - Backup source: Flashscore fixtures pages when primary sources miss matches
- * - Keep only matches from 7 days ago to 7 days ahead
+ * - Keep only matches within ±DATE_WINDOW_DAYS days
  */
 
-// Read existing matches.json to preserve if fetch fails
-let existingData = { "УПЛ": [], "Ліга чемпіонів": [], "Кубок України": [] };
-try {
-  existingData = JSON.parse(fs.readFileSync("matches.json", "utf8"));
-} catch (e) {
-  console.warn("⚠️ Could not read existing matches.json");
-}
-
+const DATE_WINDOW_DAYS = 8;
+const UPL_CHAMPIONSHIP_ID = process.env.UPL_CHAMPIONSHIP_ID || "432";
 const REFRESH_META_FILE = "matches.meta.json";
 const DEFAULT_REFRESH_TTL_MINUTES = 120;
 const ACTIVE_REFRESH_TTL_MINUTES = 10;
-const RECENT_RESULTS_TTL_MINUTES = 5;
+const LIVE_REFRESH_TTL_MINUTES = 5;
 const FORCE_REFRESH_ARGS = new Set(["--force", "--refresh", "--refresh-now"]);
+
+function readExistingMatches() {
+  const fallback = { "УПЛ": [], "Ліга чемпіонів": [], "Кубок України": [], "Таблиця УПЛ": [] };
+  try {
+    return JSON.parse(fs.readFileSync("matches.json", "utf8"));
+  } catch (e) {
+    console.warn("⚠️ Could not read existing matches.json");
+    return fallback;
+  }
+}
 
 function readRefreshMeta() {
   try {
@@ -42,30 +46,27 @@ function isActiveWindowData(matchesData) {
   const todayIso = getKyivTodayIso();
   const tomorrowIso = shiftIsoDate(todayIso, 1);
 
-  return Object.values(matchesData)
+  return Object.values(matchesData || {})
     .filter(Array.isArray)
     .flat()
     .some(match => match?.dateIso === todayIso || match?.dateIso === tomorrowIso);
 }
 
-function hasRecentFinishedMatches(matchesData) {
+function hasLiveMatches(matchesData) {
   const todayIso = getKyivTodayIso();
-  const yesterdayIso = shiftIsoDate(todayIso, -1);
 
-  return Object.values(matchesData)
+  return Object.values(matchesData || {})
     .filter(Array.isArray)
     .flat()
     .some(match =>
-      match?.status === "Match Finished" &&
-      typeof match?.dateIso === "string" &&
-      match.dateIso >= yesterdayIso &&
-      match.dateIso <= todayIso
+      isLiveMatch(match) ||
+      (isLiveStatus(match?.status) && match?.dateIso === todayIso)
     );
 }
 
 function getRefreshTtlMinutes(matchesData) {
-  if (hasRecentFinishedMatches(matchesData)) {
-    return RECENT_RESULTS_TTL_MINUTES;
+  if (hasLiveMatches(matchesData)) {
+    return LIVE_REFRESH_TTL_MINUTES;
   }
 
   return isActiveWindowData(matchesData)
@@ -359,7 +360,9 @@ function getUplTeamName(englishName) {
   if (lowerRaw.includes("чорноморець") || lowerRaw.includes("chornomorets")) return "Чорноморець Одеса";
   if (lowerRaw.includes("верес") || lowerRaw.includes("veres")) return "Верес Рівне";
 
-  if (lowerRaw.includes("1925")) return "Металіст 1925 Харків";
+  if ((lowerRaw.includes("металіст") || lowerRaw.includes("metalist")) && lowerRaw.includes("1925")) {
+    return "Металіст 1925 Харків";
+  }
   if (lowerRaw.includes("харків") || lowerRaw.includes("kharkiv")) {
     if (lowerRaw.includes("металіст") || lowerRaw.includes("metalist")) {
       return "Металіст Харків";
@@ -382,7 +385,7 @@ function getUplTeamName(englishName) {
     return raw;
   }
 
-  if (lowerRaw.includes("рух") || lowerRaw.includes("ruh")) return "Рух Львів";
+  if (/(?:^|[\s«"(])(?:рух|ruh|rukh)(?:$|[\s»").])/i.test(raw)) return "Рух Львів";
   if (lowerRaw.includes("лнз") || lowerRaw.includes("lnz")) return "ЛНЗ Черкаси";
   if (lowerRaw.includes("олександрія") || lowerRaw.includes("oleksandriya") || lowerRaw.includes("olexandriya")) return "Олександрія";
   if (lowerRaw.includes("буковина") || lowerRaw.includes("bukovyna") || lowerRaw.includes("bukovina")) return "Буковина Чернівці";
@@ -403,24 +406,21 @@ function getUplTeamName(englishName) {
 
   if (lowerRaw.includes("агробізнес") || lowerRaw.includes("agrobiznes") || lowerRaw.includes("ahrobiznes")) return "Агробізнес Волочиськ";
 
-  if (/^[a-zA-Z\s\-]+$/.test(raw)) {
-    return raw.split(/([\s\-])/).map(word => {
-      if (word.match(/[\s\-]/)) return word;
-      const cyr = transliterateLatinToCyrillic(word);
-      if (!cyr) return word;
-      return cyr.charAt(0).toUpperCase() + cyr.slice(1);
-    }).join('');
-  }
-
   return raw;
 }
 
-function normalizeTeamForMatchKey(name) {
-  const canonical = getUplTeamName(name);
-  return canonical.toLowerCase()
+function stripToLookupKey(text) {
+  return String(text || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
     .replace(/^(фк|fc|sc|ск)\s+/i, "")
     .replace(/\s*\([^)]*\)/g, "")
-    .replace(/[^a-zа-яєїі0-9]/gi, "");
+    .replace(/[^a-zа-яєїіґ0-9]/gi, "");
+}
+
+function normalizeTeamForMatchKey(name) {
+  return normalizeClubLookupName(name);
 }
 
 function normalizeCupTeamName(name) {
@@ -429,60 +429,10 @@ function normalizeCupTeamName(name) {
 
 const ukrainianClubAliases = new Set(
   [
-    ...Object.keys(uplTeamNames).filter(name => name !== "Ukraine"),
+    ...Object.keys(uplTeamNames).filter(name => name !== "ukraine" && name !== "україна"),
     ...Object.values(uplTeamNames).filter(name => name !== "Україна")
   ]
 );
-
-function transliterateLatinToCyrillic(text) {
-  const rules = [
-    ["shch", "щ"],
-    ["sch", "щ"],
-    ["yo", "йо"],
-    ["yu", "ю"],
-    ["ya", "я"],
-    ["zh", "ж"],
-    ["kh", "х"],
-    ["ts", "ц"],
-    ["ch", "ч"],
-    ["sh", "ш"],
-    ["ie", "є"],
-    ["yi", "ї"],
-    ["i", "і"],
-    ["g", "г"],
-    ["a", "а"],
-    ["b", "б"],
-    ["v", "в"],
-    ["d", "д"],
-    ["e", "е"],
-    ["z", "з"],
-    ["y", "и"],
-    ["k", "к"],
-    ["l", "л"],
-    ["m", "м"],
-    ["n", "н"],
-    ["o", "о"],
-    ["p", "п"],
-    ["r", "р"],
-    ["s", "с"],
-    ["t", "т"],
-    ["u", "у"],
-    ["f", "ф"],
-    ["c", "к"],
-    ["j", "дж"],
-    ["w", "в"],
-    ["q", "к"],
-    ["x", "кс"]
-  ];
-
-  let result = String(text || "").toLowerCase();
-
-  for (const [latin, cyrillic] of rules) {
-    result = result.replaceAll(latin, cyrillic);
-  }
-
-  return result;
-}
 
 const flashscoreClubAliases = {
   "psg": "псж",
@@ -507,15 +457,28 @@ const flashscoreClubAliases = {
   "manchester united": "манчестер юнайтед"
 };
 
-function normalizeClubLookupName(name) {
-  const canonical = getUplTeamName(name);
-  const lowered = canonical.toLowerCase()
-    .replace(/^(фк|fc|sc|ск)\s+/i, "")
-    .replace(/\s*\([^)]*\)/g, "")
-    .replace(/[^a-zа-яєїі0-9]/gi, "");
+const normalizedFlashscoreClubAliases = Object.fromEntries(
+  Object.entries(flashscoreClubAliases).map(([alias, canonical]) => [
+    stripToLookupKey(alias),
+    stripToLookupKey(canonical)
+  ])
+);
 
-  return flashscoreClubAliases[lowered] || lowered;
+function normalizeClubLookupName(name) {
+  const rawKey = stripToLookupKey(name);
+  if (normalizedFlashscoreClubAliases[rawKey]) {
+    return normalizedFlashscoreClubAliases[rawKey];
+  }
+
+  const canonical = getUplTeamName(name);
+  const canonicalKey = stripToLookupKey(canonical);
+
+  return normalizedFlashscoreClubAliases[canonicalKey] || canonicalKey;
 }
+
+const normalizedUkrainianClubAliases = new Set(
+  [...ukrainianClubAliases].map(normalizeClubLookupName).filter(Boolean)
+);
 
 const extraCompetitionConfigs = [
   {
@@ -527,7 +490,7 @@ const extraCompetitionConfigs = [
     ]
   },
   {
-    id: 4483,
+    id: 5071,
     name: "Ліга конференцій",
     type: "club",
     flashscoreUrls: [
@@ -535,7 +498,7 @@ const extraCompetitionConfigs = [
     ]
   },
   {
-    id: 4484,
+    id: 4512,
     name: "Суперкубок УЄФА",
     type: "club",
     flashscoreUrls: [
@@ -543,7 +506,7 @@ const extraCompetitionConfigs = [
     ]
   },
   {
-    id: 4399,
+    id: 4490,
     name: "Ліга націй УЄФА",
     type: "national",
     includeAllTeams: true,
@@ -552,7 +515,7 @@ const extraCompetitionConfigs = [
     ]
   },
   {
-    id: 4424,
+    id: 4429,
     name: "Чемпіонат світу",
     type: "national",
     flashscoreUrls: [
@@ -560,7 +523,7 @@ const extraCompetitionConfigs = [
     ]
   },
   {
-    id: 4476,
+    id: 4502,
     name: "Чемпіонат Європи",
     type: "national",
     flashscoreUrls: [
@@ -578,17 +541,15 @@ function isUkrainianClubName(name) {
   }
 
   const normalizedName = normalizeClubLookupName(name);
-  const mappedName = getUplTeamName(normalizedName);
-
-  return (
-    ukrainianClubAliases.has(normalizedName) ||
-    ukrainianClubAliases.has(mappedName) ||
-    [...ukrainianClubAliases].some(alias => normalizeClubLookupName(alias) === normalizedName)
-  );
+  return normalizedUkrainianClubAliases.has(normalizedName);
 }
 
 function isUkraineNationalTeamName(name) {
-  return name === "Ukraine";
+  const cleaned = String(name || "")
+    .replace(/\s*\([^)]*\)/g, "")
+    .trim()
+    .toLowerCase();
+  return cleaned === "ukraine" || cleaned === "україна" || cleaned === "збірна україни";
 }
 
 function isExtraCompetitionMatch(event, type) {
@@ -607,9 +568,27 @@ function isExtraCompetitionMatch(event, type) {
   return false;
 }
 
-async function fetchJson(url, label) {
+async function mapWithConcurrency(items, concurrency, fn) {
+  const list = Array.isArray(items) ? items : [];
+  if (list.length === 0) return [];
+  const results = new Array(list.length);
+  let nextIndex = 0;
+
+  async function worker() {
+    while (nextIndex < list.length) {
+      const idx = nextIndex++;
+      results[idx] = await fn(list[idx], idx);
+    }
+  }
+
+  const workerCount = Math.min(Math.max(1, concurrency), list.length);
+  await Promise.all(Array.from({ length: workerCount }, worker));
+  return results;
+}
+
+async function fetchJson(url, label, options = {}) {
   try {
-    const res = await fetch(url);
+    const res = await fetch(url, { signal: AbortSignal.timeout(25000), ...options });
 
     if (!res.ok) {
       throw new Error(`HTTP ${res.status}`);
@@ -775,7 +754,7 @@ function formatCompetitionLabel(leagueLabel, event) {
 
 function normalizeMatchSnapshot(match) {
   const hasValidScore = typeof match.score === "string" && match.score.trim() !== "";
-  const isFinished = match.status === "Match Finished";
+  const isFinished = isFinishedStatus(match.status);
 
   return {
     ...match,
@@ -789,7 +768,7 @@ function isActiveOrFinishedMatch(match) {
     return false;
   }
 
-  return match.status === "Match Finished" || isLiveStatus(match.status);
+  return isFinishedStatus(match.status) || isLiveStatus(match.status);
 }
 
 function mergeCurrentAndPreviousMatches(currentMatches, previousMatches) {
@@ -848,8 +827,8 @@ function mergeCurrentAndPreviousMatches(currentMatches, previousMatches) {
     const existingScoreText = String(existing?.score || "").trim();
     const incomingScoreText = String(match?.score || "").trim();
 
-    const existingIsFinished = String(existing?.status || "") === "Match Finished" && existingScoreText !== "";
-    const incomingIsFinished = String(match?.status || "") === "Match Finished" && incomingScoreText !== "";
+    const existingIsFinished = isFinishedStatus(existing?.status) && existingScoreText !== "";
+    const incomingIsFinished = isFinishedStatus(match?.status) && incomingScoreText !== "";
 
     if (incomingIsFinished && !existingIsFinished) {
       byIdentity.set(key, match);
@@ -883,11 +862,7 @@ function mergeCurrentAndPreviousMatches(currentMatches, previousMatches) {
     });
   }
 
-  return [...byIdentity.values()].sort((a, b) => {
-    const aDate = `${a.dateIso || "9999-12-31"}T${a.time || "00:00"}`;
-    const bDate = `${b.dateIso || "9999-12-31"}T${b.time || "00:00"}`;
-    return new Date(aDate) - new Date(bDate);
-  });
+  return [...byIdentity.values()].sort(sortByDateTimeAsc);
 }
 
 function dedupeMatchesByPairKeepLatestDate(matches) {
@@ -933,8 +908,8 @@ function dedupeMatchesByPairKeepLatestDate(matches) {
     }
 
     if (incomingDt === existingDt) {
-      const existingIsFinished = String(existing?.status || "") === "Match Finished" && String(existing?.score || "").trim() !== "";
-      const incomingIsFinished = String(match?.status || "") === "Match Finished" && String(match?.score || "").trim() !== "";
+      const existingIsFinished = isFinishedStatus(existing?.status) && String(existing?.score || "").trim() !== "";
+      const incomingIsFinished = isFinishedStatus(match?.status) && String(match?.score || "").trim() !== "";
 
       if (incomingIsFinished && !existingIsFinished) {
         byPair.set(key, match);
@@ -955,22 +930,6 @@ function dedupeMatchesByPairKeepLatestDate(matches) {
   }
 
   return [...byPair.values()].sort(sortByDateTimeAsc);
-}
-
-function dedupeMatchesByIdentity(matches, excludedMatches = []) {
-  const excludeKeys = new Set(
-    (Array.isArray(excludedMatches) ? excludedMatches : []).map(match => {
-      const home = normalizeTeamForMatchKey(match?.home || "");
-      const league = String(match?.league || "");
-      return `${match?.dateIso || ""}|${league}|${home}`;
-    })
-  );
-
-  return (Array.isArray(matches) ? matches : []).filter(match => {
-    const home = normalizeTeamForMatchKey(match?.home || "");
-    const league = String(match?.league || "");
-    return !excludeKeys.has(`${match?.dateIso || ""}|${league}|${home}`);
-  });
 }
 
 function dedupeScheduleSections(matches) {
@@ -1041,8 +1000,8 @@ function dedupeScheduleSections(matches) {
         continue;
       }
 
-      const existingFinished = String(existing?.status || "") === "Match Finished" && String(existing?.score || "").trim() !== "";
-      const incomingFinished = String(item?.status || "") === "Match Finished" && String(item?.score || "").trim() !== "";
+      const existingFinished = isFinishedStatus(existing?.status) && String(existing?.score || "").trim() !== "";
+      const incomingFinished = isFinishedStatus(item?.status) && String(item?.score || "").trim() !== "";
 
       if (incomingFinished && !existingFinished) {
         bySlot.set(slotKey, item);
@@ -1113,11 +1072,28 @@ function mapEventToMatch(event, leagueLabel, mapTeamName = name => name) {
   });
 }
 
+function getSortableTimestamp(item) {
+  if (item?.strTimestamp) {
+    const ts = Date.parse(item.strTimestamp);
+    if (Number.isFinite(ts)) return ts;
+  }
+
+  const datePart = item?.dateEvent || item?.dateIso || "9999-12-31";
+  const rawTime = String(item?.strTime || item?.time || "00:00:00").trim();
+  const normalizedTime = /^\d{2}:\d{2}$/.test(rawTime)
+    ? `${rawTime}:00`
+    : /^\d:\d{2}$/.test(rawTime)
+      ? `0${rawTime}:00`
+      : /^\d{2}:\d{2}:\d{2}$/.test(rawTime)
+        ? rawTime
+        : "00:00:00";
+
+  const parsed = Date.parse(`${datePart}T${normalizedTime}Z`);
+  return Number.isFinite(parsed) ? parsed : Date.parse("9999-12-31T00:00:00Z");
+}
+
 function sortByDateTimeAsc(a, b) {
-  return (
-    new Date(a.strTimestamp || `${a.dateEvent}T${a.strTime || "00:00:00"}`) -
-    new Date(b.strTimestamp || `${b.dateEvent}T${b.strTime || "00:00:00"}`)
-  );
+  return getSortableTimestamp(a) - getSortableTimestamp(b);
 }
 
 function dedupeEvents(events) {
@@ -1133,7 +1109,7 @@ function dedupeEvents(events) {
     String(event?.strHomeTeam || "").length + String(event?.strAwayTeam || "").length;
 
   const getFinishedScore = event =>
-    event?.strStatus === "Match Finished" ? 20000 : isLiveStatus(event?.strStatus) ? 10000 : 0;
+    isFinishedStatus(event?.strStatus) ? 20000 : isLiveStatus(event?.strStatus) ? 10000 : 0;
 
   const getTimeScore = event => {
     const t = String(event?.strTime || "");
@@ -1296,8 +1272,8 @@ function mergeCupEvents(baseEvents, metadataEvents) {
       continue;
     }
 
-    const existingFinished = existingEvent.strStatus === "Match Finished" && existingEvent.intHomeScore !== null && existingEvent.intAwayScore !== null;
-    const sourceFinished = sourceEvent.strStatus === "Match Finished" && sourceEvent.intHomeScore !== null && sourceEvent.intAwayScore !== null;
+    const existingFinished = isFinishedStatus(existingEvent.strStatus) && existingEvent.intHomeScore !== null && existingEvent.intAwayScore !== null;
+    const sourceFinished = isFinishedStatus(sourceEvent.strStatus) && sourceEvent.intHomeScore !== null && sourceEvent.intAwayScore !== null;
 
     if (sourceFinished && !existingFinished) {
       byIdentity.set(key, {
@@ -1328,79 +1304,18 @@ function mergeCupEvents(baseEvents, metadataEvents) {
   return [...byIdentity.values()].sort(sortByDateTimeAsc);
 }
 
-function makeFallbackEvent({
-  idEvent,
-  dateEvent,
-  strHomeTeam,
-  strAwayTeam,
-  intHomeScore,
-  intAwayScore,
-  intRound,
-  strTime = "20:00:00",
-  strStatus = "Match Finished",
-  isLocalTime = false
-}) {
-  return {
-    idEvent,
-    dateEvent,
-    strTime,
-    strStatus,
-    strHomeTeam,
-    strAwayTeam,
-    intHomeScore,
-    intAwayScore,
-    intRound,
-    isLocalTime
-  };
-}
-
-function getChampionsLeagueFallbackEvents() {
-  return [];
-}
-
-function getEuropaLeagueFallbackEvents() {
-  return [];
-}
-
-function getConferenceLeagueFallbackEvents() {
-  return [];
-}
-
 function getCupFallbackEvents() {
-  const knownEvents = [
-    makeFallbackEvent({
-      idEvent: "uaf-cup-fallback-2026-04-21-bukovyna-dynamo",
-      dateEvent: "2026-04-21",
-      strTime: "18:00:00",
-      strStatus: "Scheduled",
-      strHomeTeam: "Буковина Чернівці",
-      strAwayTeam: "Динамо Київ",
-      intRound: 150,
-      isLocalTime: true
-    }),
-    makeFallbackEvent({
-      idEvent: "uaf-cup-fallback-2026-04-22-metalist1925-chernihiv",
-      dateEvent: "2026-04-22",
-      strTime: "18:00:00",
-      strStatus: "Scheduled",
-      strHomeTeam: "Металіст 1925 Харків",
-      strAwayTeam: "Чернігів",
-      intRound: 150,
-      isLocalTime: true
-    })
-  ];
-
-  return knownEvents.filter(event => isDateWithinWindow(event.dateEvent));
+  return [];
 }
 
 function decodeHtmlText(text) {
   return String(text || "")
     .replace(/&laquo;/gi, "«")
     .replace(/&raquo;/gi, "»")
-    .replace(/"|"|&#x22;/gi, "\"")
-    .replace(/&#x27;/gi, "'")
+    .replace(/&quot;|&#34;|&#x22;/gi, "\"")
+    .replace(/&apos;|&#39;|&#039;|&#x27;/gi, "'")
     .replace(/&nbsp;/gi, " ")
-    .replace(/&/gi, "&")
+    .replace(/&amp;/gi, "&")
     .trim();
 }
 
@@ -1417,8 +1332,8 @@ function htmlToPlainText(html) {
 
 function getDateWindow() {
   const todayIso = getKyivTodayIso();
-  const minDateIso = shiftIsoDate(todayIso, -8);
-  const maxDateIso = shiftIsoDate(todayIso, 8);
+  const minDateIso = shiftIsoDate(todayIso, -DATE_WINDOW_DAYS);
+  const maxDateIso = shiftIsoDate(todayIso, DATE_WINDOW_DAYS);
 
   return { minDateIso, maxDateIso };
 }
@@ -1611,10 +1526,6 @@ function parseOfficialUplEvents(html) {
   return dedupeEvents(events).sort(sortByDateTimeAsc);
 }
 
-function parseFlashscoreUplSummaryResults(summaryData) {
-  return parseFlashscoreCupFeedData(String(summaryData || ""));
-}
-
 function parseFlashscoreInitialFeed(html, feedName) {
   // Parse raw embedded data: stripping HTML removes scripts containing feeds.
   // Flashscore uses both single and double quotes for initialFeeds keys.
@@ -1630,7 +1541,27 @@ function parseFlashscoreUplFixturesFromHtml(html) {
 }
 
 function isFlashscoreNoiseText(value) {
-  return /Flashscore\.ua|Live результати|результати\s+live|До\s+Вашої\s+уваги|УПЛ 2026|Ліга націй|Ліга чемпіонів|Ліга Європи|Ліга конференцій|більше спорту|Правила користування|Політика конфіденційності|Copyright|Gambling Therapy|Встановити конфіденційність|18\+|Показати більше/i.test(String(value || ""));
+  return /Flashscore\.ua|Live результати|результати\s+live|До\s+Вашої\s+уваги|УПЛ \d{4}|Ліга націй|Ліга чемпіонів|Ліга Європи|Ліга конференцій|більше спорту|Правила користування|Політика конфіденційності|Copyright|Gambling Therapy|Встановити конфіденційність|18\+|Показати більше/i.test(String(value || ""));
+}
+
+function resolveDayMonthYear(day, month, todayIso = getKyivTodayIso()) {
+  const currentYear = Number(todayIso.slice(0, 4));
+  const todayMs = Date.parse(`${todayIso}T12:00:00Z`);
+  let bestIso = `${currentYear}-${month}-${day}`;
+  let bestDiff = Infinity;
+
+  for (const year of [currentYear - 1, currentYear, currentYear + 1]) {
+    const candidateIso = `${year}-${month}-${day}`;
+    const candidateMs = Date.parse(`${candidateIso}T12:00:00Z`);
+    if (!Number.isFinite(candidateMs)) continue;
+    const diff = Math.abs(candidateMs - todayMs);
+    if (diff < bestDiff) {
+      bestDiff = diff;
+      bestIso = candidateIso;
+    }
+  }
+
+  return bestIso;
 }
 
 function parseFlashscoreFixtureEvents(html) {
@@ -1639,7 +1570,7 @@ function parseFlashscoreFixtureEvents(html) {
     .replace(/\s+/g, " ")
     .trim();
 
-  const currentYear = Number(getKyivTodayIso().slice(0, 4));
+  const todayIso = getKyivTodayIso();
   const events = [];
   const chunks = text.split(/(?=\b\d{2}\.\d{2}\.)/g).map(chunk => chunk.trim()).filter(Boolean);
 
@@ -1660,7 +1591,7 @@ function parseFlashscoreFixtureEvents(html) {
     }
 
     const [, day, month, rest] = dateMatch;
-    const dateEvent = `${currentYear}-${month}-${day}`;
+    const dateEvent = resolveDayMonthYear(day, month, todayIso);
 
     if (!isDateWithinWindow(dateEvent)) {
       continue;
@@ -1725,9 +1656,10 @@ function parseFlashscoreDrawPageEvents(html) {
 
   const isNoiseText = isFlashscoreNoiseText;
 
+  const todayIso = getKyivTodayIso();
   for (const match of matches) {
     const [, day, month, homeRaw, awayRaw] = match;
-    const dateEvent = `${getKyivTodayIso().slice(0, 4)}-${month}-${day}`;
+    const dateEvent = resolveDayMonthYear(day, month, todayIso);
 
     if (!isDateWithinWindow(dateEvent)) {
       continue;
@@ -1766,8 +1698,9 @@ function parseCupUafEvents(html) {
   const events = [];
 
   const matchPattern = /(\d{2}\.\d{2}\.\d{4})\s+(.+?)(?=\s+\d{2}\.\d{2}\.\d{4}\s+|$)/g;
-  const timePattern = /(\d{2}:\d{2})/;
-  const scorePattern = /\b(\d+)\s*[:\-]\s*(\d+)\b/;
+  const timePattern = /\b((?:[01]\d|2[0-3]):[0-5]\d)\b/;
+  const hyphenScorePattern = /\b(\d{1,2})\s*-\s*(\d{1,2})\b/;
+  const colonScorePattern = /\b(\d{1,2})\s*:\s*(\d{1,2})\b/;
 
   for (const match of calendarSection.matchAll(matchPattern)) {
     const [, dateText, blockText] = match;
@@ -1778,7 +1711,7 @@ function parseCupUafEvents(html) {
     }
 
     const normalizedBlock = cleanExtractedText(blockText);
-    const teamsMatch = normalizedBlock.match(/^(.+?)\s*-\s*(.+?)(?:\s+\d{2}:\d{2}|\s+\d+\s*[:\-]\s*\d+|$)/);
+    const teamsMatch = normalizedBlock.match(/^(.+?)\s*-\s*(.+?)(?=\s+\d{1,2}:\d{2}\b|\s+\d+\s*[:\-]\s*\d+\b|$)(.*)$/);
 
     if (!teamsMatch) {
       continue;
@@ -1786,15 +1719,34 @@ function parseCupUafEvents(html) {
 
     const homeTeam = getUplTeamName(cleanExtractedText(teamsMatch[1]));
     const awayTeam = getUplTeamName(cleanExtractedText(teamsMatch[2]));
+    const restText = teamsMatch[3] || "";
 
     if (!homeTeam || !awayTeam) {
       continue;
     }
 
-    const timeMatch = normalizedBlock.match(timePattern);
-    const scoreMatch = normalizedBlock.match(scorePattern);
+    const hyphenScoreMatch = restText.match(hyphenScorePattern);
+    let scoreMatch = hyphenScoreMatch;
+    let remainingForTime = restText;
 
-    let strTime = "00:00:00";
+    if (!scoreMatch) {
+      const colonCandidate = restText.match(colonScorePattern);
+      if (colonCandidate) {
+        const rawScoreToken = colonCandidate[0];
+        const hasSpaces = /\s/.test(rawScoreToken);
+        const isOneDigitAway = colonCandidate[2].length === 1;
+        const isKickoffLike = !hasSpaces && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(rawScoreToken);
+        if (hasSpaces || isOneDigitAway || !isKickoffLike) {
+          scoreMatch = colonCandidate;
+        }
+      }
+    } else {
+      remainingForTime = restText.replace(hyphenScoreMatch[0], " ");
+    }
+
+    const timeMatch = remainingForTime.match(timePattern);
+
+    let strTime = timeMatch ? `${timeMatch[1]}:00` : "00:00:00";
     let strStatus = "Scheduled";
     let intHomeScore = null;
     let intAwayScore = null;
@@ -1803,8 +1755,6 @@ function parseCupUafEvents(html) {
       intHomeScore = Number(scoreMatch[1]);
       intAwayScore = Number(scoreMatch[2]);
       strStatus = "Match Finished";
-    } else if (timeMatch) {
-      strTime = `${timeMatch[1]}:00`;
     }
 
     events.push({
@@ -1842,26 +1792,26 @@ async function fetchCupEvents() {
 
   const cupEvents = cupHtml ? parseCupUafEvents(cupHtml) : [];
   const flashscoreEvents = dedupeEvents([
-    ...(flashscoreResultsHtml ? parseFlashscoreCupFeedData((flashscoreResultsHtml.match(/cjs\.initialFeeds\['results'\]\s*=\s*\{\s*data:\s*`([\s\S]*?)`/i) || [])[1] || "") : []),
-    ...(flashscoreFixturesHtml ? parseFlashscoreCupFeedData((flashscoreFixturesHtml.match(/cjs\.initialFeeds\['fixtures'\]\s*=\s*\{\s*data:\s*`([\s\S]*?)`/i) || [])[1] || "") : [])
+    ...parseFlashscoreInitialFeed(flashscoreResultsHtml, "results"),
+    ...parseFlashscoreInitialFeed(flashscoreFixturesHtml, "fixtures")
   ]).sort(sortByDateTimeAsc);
 
   const mergedEvents = cupEvents.length > 0 ? mergeCupEvents(cupEvents, flashscoreEvents) : flashscoreEvents;
 
   if (mergedEvents.length > 0) {
-    if (flashscoreEvents.some(event => event.strStatus === "Match Finished")) {
-      console.log(`✅ Кубок України fetched with Flashscore results merge: ${mergedEvents.length} matches in ±7 days window`);
+    if (flashscoreEvents.some(event => isFinishedStatus(event.strStatus))) {
+      console.log(`✅ Кубок України fetched with Flashscore results merge: ${mergedEvents.length} matches in ±${DATE_WINDOW_DAYS} days window`);
     } else if (cupEvents.some(event => event.idEvent.startsWith("uaf-cup-fallback-"))) {
-      console.log(`⚠️ Кубок України source incomplete, using fallback schedule: ${mergedEvents.length} matches in ±7 days window`);
+      console.log(`⚠️ Кубок України source incomplete, using fallback schedule: ${mergedEvents.length} matches in ±${DATE_WINDOW_DAYS} days window`);
     } else {
-      console.log(`✅ Кубок України fetched: ${mergedEvents.length} matches in ±7 days window`);
+      console.log(`✅ Кубок України fetched: ${mergedEvents.length} matches in ±${DATE_WINDOW_DAYS} days window`);
     }
     return mergedEvents;
   }
 
   const fallbackEvents = getCupFallbackEvents();
   if (fallbackEvents.length > 0) {
-    console.log(`⚠️ Кубок України source unavailable, using fallback schedule: ${fallbackEvents.length} matches in ±7 days window`);
+    console.log(`⚠️ Кубок України source unavailable, using fallback schedule: ${fallbackEvents.length} matches in ±${DATE_WINDOW_DAYS} days window`);
     return fallbackEvents;
   }
 
@@ -1930,10 +1880,6 @@ function formatUplStandingsTeamName(name) {
   return cleaned;
 }
 
-function shouldDropCitySuffix() {
-  return false;
-}
-
 function fetchUplStandingsFromOfficialPage(html) {
   const tableMatch = html.match(/<table class="table table-gray table-num">([\s\S]*?)<\/table>/i);
 
@@ -1947,17 +1893,20 @@ function fetchUplStandingsFromOfficialPage(html) {
 
   for (const rowHtml of tableHtml.matchAll(rowPattern)) {
     const rowHtmlText = rowHtml[0];
-    const cellValues = [...rowHtmlText.matchAll(/<td>([\s\S]*?)<\/td>/gi)]
-      .map(match => cleanExtractedText(match[1]))
-      .filter(value => value !== "");
+    const cellValues = [...rowHtmlText.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)]
+      .map(match => cleanExtractedText(match[1]));
 
-    if (cellValues.length < 10) {
+    if (cellValues.length < 10 || cellValues.slice(0, 10).some((v, idx) => idx !== 1 && v === "")) {
       continue;
     }
 
     const position = Number(cellValues[0]);
     const teamCellMatch = rowHtmlText.match(/<a[^>]*>([\s\S]*?)<\/a>/i);
     const logoMatch = rowHtmlText.match(/<img[^>]+src="([^"]+)"/i);
+    const logoSrc = logoMatch ? decodeHtmlText(logoMatch[1]) : "";
+    const emblem = logoSrc
+      ? (/^https?:\/\//i.test(logoSrc) ? logoSrc : `https://upl.ua${logoSrc}`)
+      : "";
     const played = Number(cellValues[2]);
     const wins = Number(cellValues[3]);
     const draws = Number(cellValues[4]);
@@ -1980,7 +1929,7 @@ function fetchUplStandingsFromOfficialPage(html) {
     rows.push({
       position,
       team: displayTeamName,
-      emblem: logoMatch ? `https://upl.ua${logoMatch[1]}` : "",
+      emblem,
       played,
       wins,
       draws,
@@ -1996,7 +1945,7 @@ function fetchUplStandingsFromOfficialPage(html) {
 }
 
 async function fetchUplStandings() {
-  const standingsUrl = "https://upl.ua/ua/tournaments/championship/432/table";
+  const standingsUrl = `https://upl.ua/ua/tournaments/championship/${UPL_CHAMPIONSHIP_ID}/table`;
   const standingsHtml = await fetchText(standingsUrl, "УПЛ standings fetch error");
 
   if (!standingsHtml) {
@@ -2034,14 +1983,17 @@ async function fetchUplEvents() {
   ]);
   const flashscoreEvents = mergeCupEvents(summaryEvents, fullEvents);
   if (flashscoreEvents.length > 0) {
-    console.log(`✅ УПЛ fetched from Flashscore: ${flashscoreEvents.length} matches in ±7 days window`);
+    console.log(`✅ УПЛ fetched from Flashscore: ${flashscoreEvents.length} matches in ±${DATE_WINDOW_DAYS} days window`);
     return flashscoreEvents;
   }
 
-  const officialHtml = await fetchText("https://upl.ua/en/tournaments/championship/432/calendar", "УПЛ official fetch error");
+  const officialHtml = await fetchText(`https://upl.ua/en/tournaments/championship/${UPL_CHAMPIONSHIP_ID}/calendar`, "УПЛ official fetch error");
   const officialEvents = officialHtml ? parseOfficialUplEvents(officialHtml) : [];
   if (officialEvents.length > 0) return officialEvents;
-  const tntHtml = await fetchText("https://www.tntsports.co.uk/football/ukrainian-premier-league/2025-2026/calendar-results.shtml", "УПЛ TNT fetch error");
+  const now = new Date();
+  const startYear = now.getUTCMonth() >= 6 ? now.getUTCFullYear() : now.getUTCFullYear() - 1;
+  const tntSeason = `${startYear}-${startYear + 1}`;
+  const tntHtml = await fetchText(`https://www.tntsports.co.uk/football/ukrainian-premier-league/${tntSeason}/calendar-results.shtml`, "УПЛ TNT fetch error");
   const tntEvents = tntHtml ? parseTntUplEvents(tntHtml) : [];
   if (tntEvents.length > 0) return tntEvents;
   return fetchLeagueEvents(4354, "УПЛ");
@@ -2068,11 +2020,11 @@ async function fetchLeagueEvents(leagueId, leagueName) {
   const rangeEvents = await fetchCompetitionEvents(leagueId, leagueName);
 
   if (rangeEvents.length > 0) {
-    console.log(`✅ ${leagueName} fetched: ${rangeEvents.length} matches in ±7 days window`);
+    console.log(`✅ ${leagueName} fetched: ${rangeEvents.length} matches in ±${DATE_WINDOW_DAYS} days window`);
     return rangeEvents;
   }
 
-  console.log(`⚠️ ${leagueName} returned no matches in ±7 days window, keeping existing`);
+  console.log(`⚠️ ${leagueName} returned no matches in ±${DATE_WINDOW_DAYS} days window, keeping existing`);
   return null;
 }
 
@@ -2083,32 +2035,24 @@ async function fetchChampionsLeagueEvents() {
     "https://www.flashscore.ua/soccer/europe/champions-league/"
   ];
 
-  let allEvents = [];
+  const htmlPages = await Promise.all(
+    urlsToTry.map(url => fetchText(url, "Ліга чемпіонів Flashscore fetch error"))
+  );
 
-  for (const url of urlsToTry) {
-    const html = await fetchText(url, "Ліга чемпіонів Flashscore fetch error");
-
-    if (!html) {
-      continue;
-    }
-
-    const feedDataMatches = [
-      ...(html.match(/cjs\.initialFeeds\['results'\]\s*=\s*\{\s*data:\s*`([\s\S]*?)`/i)?.[1] ? [html.match(/cjs\.initialFeeds\['results'\]\s*=\s*\{\s*data:\s*`([\s\S]*?)`/i)[1]] : []),
-      ...(html.match(/cjs\.initialFeeds\['fixtures'\]\s*=\s*\{\s*data:\s*`([\s\S]*?)`/i)?.[1] ? [html.match(/cjs\.initialFeeds\['fixtures'\]\s*=\s*\{\s*data:\s*`([\s\S]*?)`/i)[1]] : [])
+  const allEvents = htmlPages.flatMap(html => {
+    if (!html) return [];
+    const feedEvents = [
+      ...parseFlashscoreInitialFeed(html, "results"),
+      ...parseFlashscoreInitialFeed(html, "fixtures")
     ];
-
-    const events = dedupeEvents(feedDataMatches.flatMap(data => parseFlashscoreCupFeedData(data)))
+    return dedupeEvents(feedEvents)
       .filter(event => isDateWithinWindow(event.dateEvent))
       .filter(event => event.strHomeTeam && event.strAwayTeam && !/Показати більше|Live результати|Flashscore\.ua/i.test(`${event.strHomeTeam} ${event.strAwayTeam}`));
-
-    if (events.length > 0) {
-      allEvents.push(...events);
-    }
-  }
+  });
 
   if (allEvents.length > 0) {
     const uniqueEvents = dedupeEvents(allEvents).sort(sortByDateTimeAsc);
-    console.log(`✅ Ліга чемпіонів fetched from Flashscore: ${uniqueEvents.length} matches in ±7 days window`);
+    console.log(`✅ Ліга чемпіонів fetched from Flashscore: ${uniqueEvents.length} matches in ±${DATE_WINDOW_DAYS} days window`);
     return uniqueEvents;
   }
 
@@ -2134,26 +2078,20 @@ async function fetchFlashscoreCompetitionEvents(url, label) {
     urlsToTry.push(url.replace("/results/", "/"));
   }
 
-  let allEvents = [];
+  const htmlPages = await Promise.all(
+    urlsToTry.map(candidateUrl => fetchText(candidateUrl, `${label} Flashscore fetch error`))
+  );
 
-  for (const candidateUrl of urlsToTry) {
-    const html = await fetchText(candidateUrl, `${label} Flashscore fetch error`);
-
-    if (!html) {
-      continue;
-    }
-
-    const feedDataMatches = [
-      ...(html.match(/cjs\.initialFeeds\['results'\]\s*=\s*\{\s*data:\s*`([\s\S]*?)`/i)?.[1] ? [html.match(/cjs\.initialFeeds\['results'\]\s*=\s*\{\s*data:\s*`([\s\S]*?)`/i)[1]] : []),
-      ...(html.match(/cjs\.initialFeeds\['fixtures'\]\s*=\s*\{\s*data:\s*`([\s\S]*?)`/i)?.[1] ? [html.match(/cjs\.initialFeeds\['fixtures'\]\s*=\s*\{\s*data:\s*`([\s\S]*?)`/i)[1]] : [])
+  const allEvents = htmlPages.flatMap(html => {
+    if (!html) return [];
+    const feedEvents = [
+      ...parseFlashscoreInitialFeed(html, "results"),
+      ...parseFlashscoreInitialFeed(html, "fixtures")
     ];
-
-    const feedEvents = feedDataMatches.flatMap(data => parseFlashscoreCupFeedData(data));
     const textEvents = parseFlashscoreFixtureEvents(html);
     const drawPageEvents = parseFlashscoreDrawPageEvents(html);
-
-    allEvents.push(...feedEvents, ...textEvents, ...drawPageEvents);
-  }
+    return [...feedEvents, ...textEvents, ...drawPageEvents];
+  });
 
   if (allEvents.length > 0) {
     const uniqueEvents = dedupeEvents(allEvents).sort(sortByDateTimeAsc);
@@ -2185,18 +2123,28 @@ function applyCurrentScores(matches, events) {
     normalizeTeamForMatchKey(home), normalizeTeamForMatchKey(away)
   ].join("|");
   const updates = new Map(events
-    .filter(event => isLiveStatus(event.strStatus) || event.strStatus === "Match Finished")
+    .filter(event => isLiveStatus(event.strStatus) || isFinishedStatus(event.strStatus))
     .map(event => [keyOf(event.dateEvent, event.strHomeTeam, event.strAwayTeam), event]));
 
   return Object.fromEntries(Object.entries(matches).map(([section, rows]) => [section,
     section === "Таблиця УПЛ" || !Array.isArray(rows) ? rows : rows.map(match => {
       const event = updates.get(keyOf(match.dateIso, match.home, match.away));
       if (!event) return match;
+      const nextStatus = isFinishedStatus(event.strStatus) ? "Match Finished" : event.strStatus;
+      const nextScore = formatScore(event) || match.score || "";
+      const nextTime = formatTime(event) || match.time;
+
+      // Avoid bumping scoreUpdatedAt (and causing empty commits) when an already-finished
+      // match receives the exact same final score and status.
+      if (isFinishedStatus(match.status) && nextStatus === "Match Finished" && nextScore === (match.score || "") && nextTime === match.time) {
+        return match;
+      }
+
       // This fresh feed is authoritative, even if an older HTML parser marked
       // an in-play score as finished. Never invent a score when none is supplied.
-      return { ...match, status: event.strStatus, scoreUpdatedAt,
-        score: formatScore(event) || match.score || "",
-        time: formatTime(event) || match.time };
+      return { ...match, status: nextStatus, scoreUpdatedAt,
+        score: nextScore,
+        time: nextTime };
     })
   ]));
 }
@@ -2206,52 +2154,41 @@ async function fetchExtraMatches() {
   const nationalMatches = [];
   const leagueMatches = {};
 
-  for (const config of extraCompetitionConfigs) {
-    const flashscoreRelevantEvents = [];
+  const perCompetition = await mapWithConcurrency(extraCompetitionConfigs, 4, async config => {
     const flashscoreUrls = Array.isArray(config.flashscoreUrls) ? config.flashscoreUrls : [];
     const shouldUseAllEvents = config.type === "club" && (config.name === "Ліга чемпіонів" || config.name === "Ліга Європи" || config.name === "Ліга конференцій" || config.name === "Суперкубок УЄФА");
     const shouldShowAllTeamsFromQuarterfinal = event =>
       shouldUseAllEvents &&
       Number(event?.intRound) >= 125;
 
-    for (const url of flashscoreUrls) {
-      const flashscoreEvents = await fetchFlashscoreCompetitionEvents(url, config.name);
-      const relevantEvents = flashscoreEvents.filter(event =>
-        config.includeAllTeams || shouldShowAllTeamsFromQuarterfinal(event) || isExtraCompetitionMatch(event, config.type)
-      );
+    const isRelevant = event =>
+      config.includeAllTeams || shouldShowAllTeamsFromQuarterfinal(event) || isExtraCompetitionMatch(event, config.type);
 
-      if (relevantEvents.length) {
-        flashscoreRelevantEvents.push(...relevantEvents);
-      }
-    }
+    const [flashscoreBuckets, apiEvents] = await Promise.all([
+      Promise.all(flashscoreUrls.map(url => fetchFlashscoreCompetitionEvents(url, config.name))),
+      fetchCompetitionEvents(config.id, config.name)
+    ]);
 
-    const apiEvents = await fetchCompetitionEvents(config.id, config.name);
-    const apiRelevantEvents = apiEvents.filter(event =>
-      config.includeAllTeams || shouldShowAllTeamsFromQuarterfinal(event) || isExtraCompetitionMatch(event, config.type)
-    );
+    const flashscoreRelevantEvents = flashscoreBuckets.flat().filter(isRelevant);
+    const apiRelevantEvents = apiEvents.filter(isRelevant);
 
-    const mergedRelevantEvents = [
+    const chosenEvents = dedupeEvents([
       ...flashscoreRelevantEvents,
       ...apiRelevantEvents
-    ]
+    ])
       .filter(event => isDateWithinWindow(event.dateEvent))
       .filter(event => !(config.type === "club" && String(event.strTime || "").startsWith("00:00")))
-      .sort((a, b) => sortByDateTimeAsc(a, b));
+      .sort(sortByDateTimeAsc);
 
-    const fallbackRelevantEvents =
-      config.name === "Ліга Європи"
-        ? getEuropaLeagueFallbackEvents()
-        : config.name === "Ліга конференцій"
-          ? getConferenceLeagueFallbackEvents()
-          : [];
+    return { config, chosenEvents };
+  });
 
-    const chosenEvents = fallbackRelevantEvents.length > 0 ? fallbackRelevantEvents : mergedRelevantEvents;
-
+  for (const { config, chosenEvents } of perCompetition) {
     if (!chosenEvents.length) {
       continue;
     }
 
-    console.log(`✅ ${config.name}: found ${chosenEvents.length} matches in ±7 days window`);
+    console.log(`✅ ${config.name}: found ${chosenEvents.length} matches in ±${DATE_WINDOW_DAYS} days window`);
 
     const mappedMatches = chosenEvents.map(event =>
       mapEventToMatch(event, config.name, getUplTeamName)
@@ -2273,6 +2210,7 @@ async function fetchExtraMatches() {
 
 
 async function main() {
+  const existingData = readExistingMatches();
   const matches = {
     "УПЛ": existingData["УПЛ"] || [],
     "Ліга чемпіонів": existingData["Ліга чемпіонів"] || existingData["Champions League"] || [],
@@ -2284,7 +2222,8 @@ async function main() {
     "Чемпіонат світу": existingData["Чемпіонат світу"] || [],
     "Чемпіонат Європи": existingData["Чемпіонат Європи"] || [],
     "Українські клуби в Європі": existingData["Українські клуби в Європі"] || [],
-    "Збірна України": existingData["Збірна України"] || []
+    "Збірна України": existingData["Збірна України"] || [],
+    "Таблиця УПЛ": existingData["Таблиця УПЛ"] || []
   };
 
   if (shouldReuseCachedMatches(existingData)) {
@@ -2369,12 +2308,53 @@ async function main() {
   fs.writeFileSync("matches.json", JSON.stringify(finalMatches, null, 2));
   writeRefreshMeta({
     lastUpdated: new Date().toISOString(),
-    ttlMinutes: getRefreshTtlMinutes(matches),
+    ttlMinutes: getRefreshTtlMinutes(finalMatches),
     forceRefresh: isRefreshForced()
   });
   console.log("✅ matches.json updated");
 }
 
-main().catch(err => {
-  console.error("❌ Fatal error:", err);
-});
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = {
+    DATE_WINDOW_DAYS,
+    extraCompetitionConfigs,
+    getKyivTodayIso,
+    shiftIsoDate,
+    formatDateToIsoInTimeZone,
+    formatTime,
+    formatScore,
+    getUplTeamName,
+    normalizeTeamForMatchKey,
+    normalizeClubLookupName,
+    isUkrainianClubName,
+    isUkraineNationalTeamName,
+    normalizeMatchSnapshot,
+    mergeCurrentAndPreviousMatches,
+    dedupeMatchesByPairKeepLatestDate,
+    dedupeScheduleSections,
+    dedupeEvents,
+    sortByDateTimeAsc,
+    decodeHtmlText,
+    resolveDayMonthYear,
+    parseFlashscoreFixtureEvents,
+    parseFlashscoreDrawPageEvents,
+    parseFlashscoreUplFixturesFromHtml,
+    parseFlashscoreCupFeedData,
+    parseCupUafEvents,
+    fetchUplStandingsFromOfficialPage,
+    fetchUplEvents,
+    fetchExtraMatches,
+    fetchCurrentScoreEvents,
+    applyCurrentScores,
+    getRefreshTtlMinutes,
+    mapEventToMatch,
+    main
+  };
+}
+
+if (require.main === module) {
+  main().catch(err => {
+    console.error("❌ Fatal error:", err);
+    process.exitCode = 1;
+  });
+}

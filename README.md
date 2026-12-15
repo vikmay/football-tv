@@ -4,17 +4,20 @@
 
 ## 📁 Структура проєкту
 
-- `index.html` — фронтенд, який відображає `matches.json`
-- `matches.json` — згенеровані дані матчів
+- `index.html` — фронтенд, який відображає `matches.json` та `manual_matches.json`
+- `match-status.js` — спільні хелпери статусів матчів (live / finished / час початку)
+- `matches.json` — згенеровані дані матчів і таблиці УПЛ
 - `matches.meta.json` — метадані кешу для генератора
+- `manual_matches.json` — ручні події, які додаються через вбудовану адмінку
 - `parse.js` — збирає дані з джерел і оновлює `matches.json`
+- `package.json` — npm-скрипти для запуску й тестування
 - `.github/workflows/update.yml` — GitHub Actions workflow для автооновлення
 
 ## 🚀 Як це працює
 
 Розклад УПЛ береться насамперед із Flashscore.ua: парсер об’єднує фіди майбутніх матчів і результатів. Час початку з поля `AD` (Unix timestamp) переводиться в `Europe/Kyiv` з урахуванням літнього/зимового часу. Свіжий час замінює попередній у кеші; календар УПЛ та інші джерела використовуються лише коли Flashscore недоступний.
 
-Перевірка парсера: `node test_schedule_times.js`, `node test_current_scores.js`, `node test_live.js`.
+Перевірка парсера та UI: `npm test` (або окремо `node test_schedule_times.js`, `node test_current_scores.js`, `node test_live.js`, `node test_audit_fixes.js`).
 
 ### Локально
 
@@ -38,16 +41,17 @@
 - Автооновлення виконує GitHub Actions за розкладом
 - Після кожного успішного запуску workflow комітить оновлені `matches.json` і `matches.meta.json`
 
-## 🔄 Автооновлення дани
+## 🔄 Автооновлення даних
 Workflow запускається:
 
-- за розкладом кожні 5 хвилин (GitHub Actions може запускатися із затримкою)
-- вручну через `workflow_dispatch`
+- за розкладом кожні 5 хвилин (GitHub Actions може запускатися із затримкою; для `schedule` поважається TTL-кеш)
+- вручну через `workflow_dispatch` (примусове оновлення)
 
 `parse.js` використовує TTL-кеш:
 
 - стандартний TTL — 120 хвилин
 - якщо є матчі на сьогодні або завтра — TTL зменшується до 10 хвилин
+- якщо тривають live-матчі — TTL зменшується до 5 хвилин
 - можна примусово обійти кеш через `--force`, `--refresh`, `--refresh-now` або `FORCE_REFRESH=1`
 
 ## 📝 Формат `matches.json`
@@ -84,5 +88,4 @@ Workflow запускається:
 
 ```bash
 node parse.js --force
-``
 ```

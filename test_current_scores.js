@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const status = require('./match-status.js');
 const parser = vm.createContext({ require, console, process, fetch, AbortSignal });
-vm.runInContext(fs.readFileSync('parse.js', 'utf8').replace(/main\(\)\.catch\([\s\S]*$/, ''), parser);
+vm.runInContext(fs.readFileSync('parse.js', 'utf8').replace(/if\s*\(require\.main\s*===\s*module\)[\s\S]*$/, ''), parser);
 
 async function test() {
   const today = parser.getKyivTodayIso();
@@ -44,7 +44,7 @@ async function test() {
     fetch: async url => ({ ok: true, json: async () => url.includes('manual_matches') ? [] : data })
   });
   const script = fs.readFileSync('index.html', 'utf8').match(/<script>([\s\S]*?)<\/script>/)[1]
-    .replace(/\s+load\(\);\s+setInterval\(load, 60000\);/, '');
+    .replace(/\s+load\(\);\s+setInterval\([\s\S]*$/, '');
   vm.runInContext(script, browser);
   const now = Date.now();
   for (const state of ['Live', 'HT', 'Scheduled', 'Match Finished']) {

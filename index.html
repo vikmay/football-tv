@@ -196,7 +196,8 @@
                 border: 1px solid #2a2a2a;
                 border-radius: 12px;
                 background: #121212;
-                overflow: hidden;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
             }
 
             .standings__table {
@@ -207,26 +208,26 @@
             }
 
             .standings__table col.standings__col--rank {
-                width: 3%;
+                width: 5%;
             }
 
             .standings__table col.standings__col--team {
-                width: 32%;
+                width: 37%;
             }
 
             .standings__table col.standings__col--played,
             .standings__table col.standings__col--wins,
             .standings__table col.standings__col--draws,
             .standings__table col.standings__col--losses {
-                width: 5%;
+                width: 6%;
             }
 
             .standings__table col.standings__col--goals {
-                width: 18%;
+                width: 14%;
             }
 
             .standings__table col.standings__col--difference {
-                width: 12%;
+                width: 10%;
             }
 
             .standings__table col.standings__col--points {
@@ -285,7 +286,7 @@
                 color: #fff;
                 white-space: nowrap;
                 overflow: hidden;
-                text-overflow: clip;
+                text-overflow: ellipsis;
                 line-height: 1.15;
                 font-size: 16px;
             }
@@ -304,6 +305,194 @@
                 color: #888;
                 font-size: 14px;
                 text-align: center;
+            }
+
+            @media (max-width: 900px) and (orientation: landscape) {
+                .standings {
+                    margin: 16px 6px 16px;
+                    padding: 10px 8px 12px;
+                }
+
+                .standings__title {
+                    font-size: 18px;
+                    margin-bottom: 8px;
+                }
+
+                .standings__table {
+                    font-size: 12px;
+                }
+
+                .standings__table th,
+                .standings__table td {
+                    padding: 6px 5px;
+                    font-size: 13px;
+                }
+
+                .standings__table th {
+                    font-size: 11px;
+                }
+
+                .standings__table col.standings__col--rank {
+                    width: 6%;
+                }
+
+                .standings__table col.standings__col--team {
+                    width: 40%;
+                }
+
+                .standings__table col.standings__col--played,
+                .standings__table col.standings__col--wins,
+                .standings__table col.standings__col--draws,
+                .standings__table col.standings__col--losses {
+                    width: 6%;
+                }
+
+                .standings__table col.standings__col--goals {
+                    width: 12%;
+                }
+
+                .standings__table col.standings__col--difference {
+                    width: 9%;
+                }
+
+                .standings__table col.standings__col--points {
+                    width: 9%;
+                }
+
+                .standings__table th:nth-child(2),
+                .standings__table td:nth-child(2) {
+                    padding-left: 10px;
+                    padding-right: 4px;
+                }
+
+                .standings__team-cell {
+                    font-size: 13px;
+                }
+
+                .standings__points-cell {
+                    font-size: 14px;
+                }
+
+                .standings__note {
+                    font-size: 11px;
+                    margin-top: 6px;
+                }
+            }
+
+            @media (max-width: 900px) and (orientation: portrait) {
+                .header {
+                    font-size: 36px;
+                    padding: 18px 14px;
+                }
+
+                .day {
+                    font-size: 24px;
+                    margin: 14px 12px;
+                }
+
+                .match {
+                    font-size: 18px;
+                    padding: 16px 14px 14px;
+                    margin: 10px 12px;
+                    gap: 9px;
+                }
+
+                .match__league {
+                    font-size: 12px;
+                }
+
+                .match__body {
+                    gap: 14px;
+                }
+
+                .time,
+                .score {
+                    font-size: 16px;
+                }
+
+                #error {
+                    font-size: 16px;
+                }
+
+                .standings {
+                    margin: 20px 8px 14px;
+                    padding: 12px 8px 10px;
+                }
+
+                .standings__title {
+                    font-size: 20px;
+                    margin-bottom: 10px;
+                }
+
+                .standings__table-wrap {
+                    border-radius: 10px;
+                }
+
+                .standings__table {
+                    min-width: 460px;
+                    font-size: 13px;
+                }
+
+                .standings__table th,
+                .standings__table td {
+                    padding: 7px 4px;
+                }
+
+                .standings__table th {
+                    font-size: 11px;
+                    letter-spacing: 0.04em;
+                }
+
+                .standings__table td {
+                    font-size: 13px;
+                }
+
+                .standings__table col.standings__col--rank {
+                    width: 6%;
+                }
+
+                .standings__table col.standings__col--team {
+                    width: 38%;
+                }
+
+                .standings__table col.standings__col--played,
+                .standings__table col.standings__col--wins,
+                .standings__table col.standings__col--draws,
+                .standings__table col.standings__col--losses {
+                    width: 6%;
+                }
+
+                .standings__table col.standings__col--goals {
+                    width: 14%;
+                }
+
+                .standings__table col.standings__col--difference {
+                    width: 9%;
+                }
+
+                .standings__table col.standings__col--points {
+                    width: 9%;
+                }
+
+                .standings__table th:nth-child(2),
+                .standings__table td:nth-child(2) {
+                    padding-left: 8px;
+                    padding-right: 4px;
+                }
+
+                .standings__team-cell {
+                    font-size: 13px;
+                }
+
+                .standings__points-cell {
+                    font-size: 14px;
+                }
+
+                .standings__note {
+                    font-size: 11px;
+                    line-height: 1.25;
+                    margin-top: 6px;
+                }
             }
 
             @media (max-width: 600px) {
@@ -342,117 +531,8 @@
                 }
 
                 .standings {
-                    margin: 20px 2px 12px;
-                    padding: 6px 1px 4px;
-                }
-
-                .standings__title {
-                    font-size: 16px;
-                    margin-bottom: 6px;
-                }
-
-                .standings__table {
-                    font-size: 8px;
-                }
-
-                .standings__table th,
-                .standings__table td {
-                    padding: 3px 1px;
-                }
-
-                .standings__table col.standings__col--rank {
-                    width: 4%;
-                }
-
-                .standings__table col.standings__col--team {
-                    width: 58%;
-                }
-
-                .standings__table col.standings__col--played,
-                .standings__table col.standings__col--wins,
-                .standings__table col.standings__col--draws,
-                .standings__table col.standings__col--losses {
-                    width: 4%;
-                }
-
-                .standings__table col.standings__col--goals {
-                    width: 9%;
-                }
-
-                .standings__table col.standings__col--difference {
-                    width: 8%;
-                }
-
-                .standings__table col.standings__col--points {
-                    width: 6%;
-                }
-
-                .standings__team-cell {
-                    white-space: nowrap;
-                    overflow: hidden;
-                    text-overflow: clip;
-                    font-size: 8px;
-                    line-height: 1;
-                    padding-left: 0;
-                    padding-right: 0;
-                }
-
-                .standings__note {
-                    font-size: 10px;
-                    line-height: 1.25;
-                    margin-top: 6px;
-                }
-            }
-
-            @media (max-width: 420px) {
-                .standings {
-                    margin-left: 1px;
-                    margin-right: 1px;
-                    padding-left: 1px;
-                    padding-right: 1px;
-                }
-
-                .standings__table {
-                    font-size: 7.5px;
-                }
-
-                .standings__table th,
-                .standings__table td {
-                    padding: 2px 1px;
-                }
-
-                .standings__table th:nth-child(2),
-                .standings__table td:nth-child(2) {
-                    padding-left: 8px;
-                }
-
-                .standings__table col.standings__col--team {
-                    width: 60%;
-                }
-
-                .standings__table col.standings__col--goals {
-                    width: 9%;
-                }
-
-                .standings__table col.standings__col--difference {
-                    width: 7%;
-                }
-
-                .standings__table col.standings__col--points {
-                    width: 6%;
-                }
-
-                .standings__team-cell {
-                    font-size: 7.5px;
-                    padding-left: 0;
-                    padding-right: 0;
-                }
-            }
-
-            @media (max-width: 900px) and (orientation: landscape) {
-                .standings {
-                    margin: 16px 6px 16px;
-                    padding: 10px 8px 12px;
+                    margin: 18px 6px 12px;
+                    padding: 10px 6px 8px;
                 }
 
                 .standings__title {
@@ -461,185 +541,54 @@
                 }
 
                 .standings__table {
-                    font-size: 10px;
+                    min-width: 440px;
+                    font-size: 12px;
                 }
 
                 .standings__table th,
                 .standings__table td {
-                    padding: 4px 5px;
-                }
-
-                .standings__table col.standings__col--rank {
-                    width: 8%;
-                }
-
-                .standings__table col.standings__col--team {
-                    width: 48%;
-                }
-
-                .standings__table col.standings__col--played,
-                .standings__table col.standings__col--wins,
-                .standings__table col.standings__col--draws,
-                .standings__table col.standings__col--losses {
-                    width: 4%;
-                }
-
-                .standings__table col.standings__col--goals {
-                    width: 10%;
-                }
-
-                .standings__table col.standings__col--difference {
-                    width: 10%;
-                }
-
-                .standings__table col.standings__col--points {
-                    width: 10%;
-                }
-
-                .standings__table th:nth-child(2),
-                .standings__table td:nth-child(2) {
-                    padding-left: 12px;
-                    padding-right: 0;
-                    padding-inline-start: 12px;
-                    padding-inline-end: 0;
-                }
-
-                .standings__team-cell {
-                    font-size: 10px;
-                    padding-left: 0;
-                    padding-right: 0;
-                }
-
-                .standings__points-cell {
+                    padding: 6px 3px;
                     font-size: 12px;
-                }
-
-                .standings__note {
-                    font-size: 11px;
-                    margin-top: 6px;
-                }
-            }
-
-            @media (max-width: 900px) and (orientation: portrait) {
-                .header {
-                    font-size: 38px;
-                    padding: 18px 14px;
-                }
-
-                .day {
-                    font-size: 24px;
-                    margin: 14px 12px;
-                }
-
-                .match {
-                    font-size: 18px;
-                    padding: 16px 14px 14px;
-                    margin: 10px 12px;
-                    gap: 9px;
-                }
-
-                .match__league {
-                    font-size: 12px;
-                }
-
-                .match__body {
-                    gap: 14px;
-                }
-
-                .time,
-                .score {
-                    font-size: 16px;
-                }
-
-                #error {
-                    font-size: 16px;
-                }
-
-                .standings {
-                    margin: 16px 2px 10px;
-                    padding: 8px 2px 6px;
-                }
-
-                .standings__title {
-                    font-size: 16px;
-                    margin-bottom: 6px;
-                }
-
-                .standings__table-wrap {
-                    border-radius: 10px;
-                }
-
-                .standings__table {
-                    font-size: 6.5px;
-                }
-
-                .standings__table th,
-                .standings__table td {
-                    padding: 2px 1px;
                 }
 
                 .standings__table th {
-                    font-size: 9px;
-                    letter-spacing: 0.04em;
-                }
-
-                .standings__table td {
                     font-size: 10px;
                 }
 
-                .standings__table col.standings__col--rank {
-                    width: 6%;
-                }
-
-                .standings__table col.standings__col--team {
-                    width: 42%;
-                }
-
-                .standings__table col.standings__col--played,
-                .standings__table col.standings__col--wins,
-                .standings__table col.standings__col--draws,
-                .standings__table col.standings__col--losses {
-                    width: 5%;
-                }
-
-                .standings__table col.standings__col--goals {
-                    width: 12%;
-                }
-
-                .standings__table col.standings__col--difference {
-                    width: 10%;
-                }
-
-                .standings__table col.standings__col--points {
-                    width: 10%;
-                }
-
-                .standings__table th:nth-child(2),
-                .standings__table td:nth-child(2) {
-                    padding-left: 8px;
-                    padding-right: 0;
-                    padding-inline-start: 8px;
-                    padding-inline-end: 0;
-                }
-
                 .standings__team-cell {
-                    white-space: nowrap;
-                    overflow: hidden;
-                    text-overflow: clip;
-                    font-size: 7px;
-                    line-height: 1;
-                    padding-left: 0;
-                    padding-right: 0;
+                    font-size: 12px;
                 }
 
                 .standings__points-cell {
-                    font-size: 11px;
+                    font-size: 13px;
+                }
+            }
+
+            @media (max-width: 420px) {
+                .standings {
+                    margin-left: 4px;
+                    margin-right: 4px;
+                    padding-left: 4px;
+                    padding-right: 4px;
                 }
 
-                .standings__note {
-                    font-size: 9px;
-                    line-height: 1.2;
-                    margin-top: 5px;
+                .standings__table {
+                    min-width: 420px;
+                    font-size: 11.5px;
+                }
+
+                .standings__table th,
+                .standings__table td {
+                    padding: 5px 2px;
+                    font-size: 11.5px;
+                }
+
+                .standings__table th {
+                    font-size: 10px;
+                }
+
+                .standings__team-cell {
+                    font-size: 11.5px;
                 }
             }
 
@@ -707,7 +656,7 @@
                     <input type="time" id="adminTime" value="00:00">
                 </div>
                 <input type="hidden" id="adminId">
-                <button onclick="saveAdminMatch()" id="adminSaveBtn">Зберегти подiю (GitHub)</button>
+                <button onclick="saveAdminMatch()" id="adminSaveBtn">Зберегти подію (GitHub)</button>
                 <button class="close-btn" onclick="closeAdminModal()">Закрити</button>
 
                 <div class="admin-list" id="adminList">Loading...</div>
@@ -715,10 +664,38 @@
         </div>
 
         <script>
+            function escapeHtml(value) {
+                return String(value ?? "")
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#39;");
+            }
+
+            function base64ToUtf8(b64) {
+                const binary = atob(String(b64 || "").replace(/\s+/g, ""));
+                const bytes = Uint8Array.from(binary, ch => ch.charCodeAt(0));
+                return new TextDecoder().decode(bytes);
+            }
+
+            function utf8ToBase64(str) {
+                const bytes = new TextEncoder().encode(String(str ?? ""));
+                let binary = "";
+                for (let i = 0; i < bytes.length; i++) {
+                    binary += String.fromCharCode(bytes[i]);
+                }
+                return btoa(binary);
+            }
+
             // Keep rendering helpers in the same document as their callers so a
             // cached or unavailable external script cannot break the schedule.
             function isLiveStatus(status) {
                 return /^(live|in progress|in play|1st half|2nd half|first half|second half|half time|halftime|ht|1h|2h|et|extra time|penalties|penalty shootout|break|int|bt|p)$/i.test(String(status || "").trim());
+            }
+
+            function isFinishedStatus(status) {
+                return /^(match finished|finished|ft|aet|pen|after extra time|after penalties|awarded|wo|walkover)$/i.test(String(status || "").trim());
             }
 
             function getKickoffLabel(time) {
@@ -738,15 +715,45 @@
             let headerClickCount = 0;
             let headerClickTimer = null;
 
-            document.querySelector('.header').addEventListener('click', () => {
-                headerClickCount++;
-                if (headerClickCount === 7) {
-                    openAdminModal();
-                    headerClickCount = 0;
-                }
-                clearTimeout(headerClickTimer);
-                headerClickTimer = setTimeout(() => { headerClickCount = 0; }, 2000);
-            });
+            const headerEl = document.querySelector('.header');
+            if (headerEl && typeof headerEl.addEventListener === 'function') {
+                headerEl.addEventListener('click', () => {
+                    headerClickCount++;
+                    if (headerClickCount === 7) {
+                        openAdminModal();
+                        headerClickCount = 0;
+                    }
+                    clearTimeout(headerClickTimer);
+                    headerClickTimer = setTimeout(() => { headerClickCount = 0; }, 2000);
+                });
+            }
+
+            const adminModalEl = document.getElementById('adminModal');
+            if (adminModalEl && typeof adminModalEl.addEventListener === 'function') {
+                adminModalEl.addEventListener('click', (e) => {
+                    if (e.target === adminModalEl) closeAdminModal();
+                });
+            }
+
+            if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && adminModalEl && adminModalEl.classList?.contains('active')) {
+                        closeAdminModal();
+                    }
+                });
+            }
+
+            const adminListEl = document.getElementById('adminList');
+            if (adminListEl && typeof adminListEl.addEventListener === 'function') {
+                adminListEl.addEventListener('click', (e) => {
+                    const btn = e.target?.closest?.('button[data-action]');
+                    if (!btn) return;
+                    const action = btn.getAttribute('data-action');
+                    const id = btn.getAttribute('data-id');
+                    if (action === 'edit') editAdminMatch(id);
+                    else if (action === 'delete') deleteAdminMatch(id);
+                });
+            }
 
             let cachedManualMatches = [];
             let currentFileSha = null;
@@ -761,12 +768,12 @@
                 if (res.status === 404) return { content: [], sha: null };
                 if (!res.ok) throw new Error('API Error ' + res.status);
                 const data = await res.json();
-                const jsonStr = decodeURIComponent(escape(atob(data.content)));
+                const jsonStr = base64ToUtf8(data.content);
                 return { content: JSON.parse(jsonStr || '[]'), sha: data.sha };
             }
 
             async function updateGitHubManualMatches(token, newContent, sha) {
-                const contentEncoded = btoa(unescape(encodeURIComponent(JSON.stringify(newContent, null, 2))));
+                const contentEncoded = utf8ToBase64(JSON.stringify(newContent, null, 2));
                 const body = {
                     message: "Update manual matches from web UI",
                     content: contentEncoded,
@@ -794,8 +801,7 @@
                 document.getElementById('adminAway').value = "";
                 document.getElementById('adminTime').value = "00:00";
                 
-                const today = new Date();
-                document.getElementById('adminDate').value = today.toISOString().split('T')[0];
+                document.getElementById('adminDate').value = getKyivTodayIso();
                 
                 document.getElementById('adminList').innerHTML = "Завантаження з GitHub...";
                 
@@ -853,6 +859,7 @@
                     if (editId) {
                         const idx = matches.findIndex(m => m.id === editId);
                         if (idx >= 0) matches[idx] = newMatch;
+                        else matches.push(newMatch);
                     } else {
                         matches.push(newMatch);
                     }
@@ -870,7 +877,7 @@
                 } catch(e) {
                     alert("Помилка збереження: " + e.message);
                 } finally {
-                    btn.innerText = "Зберегти подiю (GitHub)";
+                    btn.innerText = "Зберегти подію (GitHub)";
                     btn.disabled = false;
                 }
             }
@@ -906,30 +913,32 @@
 
             function renderAdminList() {
                 const list = document.getElementById('adminList');
-                list.innerHTML = '<h3>Ваші ручні події</h3>';
+                let html = '<h3>Ваші ручні події</h3>';
                 if(cachedManualMatches.length === 0) {
-                    list.innerHTML += '<p style="color:#aaa;font-size:14px;">Немає подій</p>';
+                    html += '<p style="color:#aaa;font-size:14px;">Немає подій</p>';
+                    list.innerHTML = html;
                     return;
                 }
                 cachedManualMatches.forEach(m => {
-                    list.innerHTML += `
+                    html += `
                         <div class="admin-item">
                             <div class="admin-item-info">
-                                <span class="lg">${m.league}</span>
-                                <span>${m.home} - ${m.away}</span>
-                                <span style="color:#00ff88">${m.dateIso} ${m.time}</span>
+                                <span class="lg">${escapeHtml(m.league)}</span>
+                                <span>${escapeHtml(m.home)} - ${escapeHtml(m.away)}</span>
+                                <span style="color:#00ff88">${escapeHtml(m.dateIso)} ${escapeHtml(m.time)}</span>
                             </div>
                             <div style="display:flex;gap:5px;flex-direction:column;">
-                                <button class="delete-btn" style="background:#555" onclick="editAdminMatch('${m.id}')">Редаг.</button>
-                                <button class="delete-btn" onclick="deleteAdminMatch('${m.id}')">Видалити</button>
+                                <button type="button" class="delete-btn" style="background:#555" data-action="edit" data-id="${escapeHtml(m.id)}">Редаг.</button>
+                                <button type="button" class="delete-btn" data-action="delete" data-id="${escapeHtml(m.id)}">Видалити</button>
                             </div>
                         </div>
                     `;
                 });
+                list.innerHTML = html;
             }
 
             function renderLeagueLabel(label) {
-                return String(label || "").replace(/\s*\(([^)]+)\)/, ' <span class="match__league-stage">($1)</span>');
+                return escapeHtml(label || "").replace(/\s*\(([^)]+)\)/, ' <span class="match__league-stage">($1)</span>');
             }
 
             function getKyivTodayIso() {
@@ -1065,15 +1074,15 @@
                                 <tbody>
                                     ${rows.map(team => `
                                         <tr>
-                                            <td class="standings__rank-cell">${team.position ?? ""}</td>
-                                            <td class="standings__team-cell">${getStandingsTeamLabel(team.team || "")}</td>
-                                            <td>${team.played ?? ""}</td>
-                                            <td>${team.wins ?? ""}</td>
-                                            <td>${team.draws ?? ""}</td>
-                                            <td>${team.losses ?? ""}</td>
-                                            <td>${team.goalsFor ?? ""}:${team.goalsAgainst ?? ""}</td>
-                                            <td>${typeof team.goalDifference === "number" && team.goalDifference > 0 ? `+${team.goalDifference}` : (team.goalDifference ?? "")}</td>
-                                            <td class="standings__points-cell">${team.points ?? ""}</td>
+                                            <td class="standings__rank-cell">${escapeHtml(team.position ?? "")}</td>
+                                            <td class="standings__team-cell">${escapeHtml(getStandingsTeamLabel(team.team || ""))}</td>
+                                            <td>${escapeHtml(team.played ?? "")}</td>
+                                            <td>${escapeHtml(team.wins ?? "")}</td>
+                                            <td>${escapeHtml(team.draws ?? "")}</td>
+                                            <td>${escapeHtml(team.losses ?? "")}</td>
+                                            <td>${escapeHtml(team.goalsFor ?? "")}:${escapeHtml(team.goalsAgainst ?? "")}</td>
+                                            <td>${escapeHtml(typeof team.goalDifference === "number" && team.goalDifference > 0 ? `+${team.goalDifference}` : (team.goalDifference ?? ""))}</td>
+                                            <td class="standings__points-cell">${escapeHtml(team.points ?? "")}</td>
                                         </tr>
                                     `).join("")}
                                 </tbody>
@@ -1094,7 +1103,6 @@
                     }
 
                     const data = await res.json();
-                    console.log("DATA LOADED:", data);
 
                     const standings = data["Таблиця УПЛ"] || [];
                     let html = "";
@@ -1103,7 +1111,10 @@
                     try {
                         const mRes = await fetch("./manual_matches.json?cache=" + Date.now());
                         if (mRes.ok) {
-                            publicManualMatches = await mRes.json();
+                            const parsedManual = await mRes.json();
+                            if (Array.isArray(parsedManual)) {
+                                publicManualMatches = parsedManual;
+                            }
                         }
                     } catch(e) {}
 
@@ -1114,7 +1125,7 @@
                         .sort((a, b) => {
                             const aDate = `${a.dateIso || "9999-12-31"}T${a.time || "00:00"}`;
                             const bDate = `${b.dateIso || "9999-12-31"}T${b.time || "00:00"}`;
-                            return new Date(aDate) - new Date(bDate);
+                            return aDate.localeCompare(bDate);
                         });
 
                     const dedupeKey = match => [
@@ -1146,8 +1157,8 @@
                         const existingScore = String(existing?.score || "").trim();
                         const incomingScore = String(match?.score || "").trim();
 
-                        const existingIsFinished = String(existing?.status || "") === "Match Finished";
-                        const incomingIsFinished = String(match?.status || "") === "Match Finished";
+                        const existingIsFinished = isFinishedStatus(existing?.status);
+                        const incomingIsFinished = isFinishedStatus(match?.status);
 
                         // Якщо в обох є score і він різний — заміняємо, але не перезаписуємо finished на non-finished.
                         if (incomingHasScore && existingHasScore && incomingScore !== existingScore) {
@@ -1170,8 +1181,11 @@
                     maxDate.setUTCDate(maxDate.getUTCDate() + dateWindowDays);
 
                     const ukrainianTeams = [
-                        "динамо київ", "шахтар донецьк", "кривбас", "полісся житомир", "дніпро-1", "зоря луганськ",
-                        "колос ковалівка", "ворскла полтава", "олександрія", "рух львів", "україна", "(ukr)", "(укр)"
+                        "динамо київ", "шахтар донецьк", "кривбас", "полісся житомир", "лнз черкаси",
+                        "карпати львів", "металіст 1925 харків", "буковина чернівці", "зоря луганськ",
+                        "колос ковалівка", "оболонь київ", "верес рівне", "ворскла полтава",
+                        "олександрія", "рух львів", "чорноморець одеса", "лівий берег", "інгулець",
+                        "епіцентр", "кудрівка", "ск полтава", "фк харків", "україна", "(ukr)", "(укр)"
                     ];
 
                     const visibleMatches = [...byMatchIdentity.values()].filter(match => {
@@ -1232,12 +1246,12 @@
                         .sort((a, b) => {
                             if (a === "Інша дата") return 1;
                             if (b === "Інша дата") return -1;
-                            return new Date(a) - new Date(b);
+                            return a.localeCompare(b);
                         })
                         .forEach(dateIso => {
                             const dateLabel = dateIso === "Інша дата" ? dateIso : formatDateUk(dateIso);
                             const dayClass = dateIso === todayIso ? "day day--today" : "day";
-                            html += `<div class="${dayClass}" data-day="${dateIso}">${dateLabel}</div>`;
+                            html += `<div class="${dayClass}" data-day="${escapeHtml(dateIso)}">${escapeHtml(dateLabel)}</div>`;
 
                             if (dateIso === todayIso && matchesByDate[dateIso].length === 0) {
                                 html += `<div class="empty empty--red">Сьогодні матчів немає</div>`;
@@ -1247,18 +1261,18 @@
                                 const isLive = isLiveMatch(m);
                                 const staleLive = isLiveStatus(m.status) && !isLive;
                                 const kickoff = isLive && m.score
-                                    ? `<span class="match__kickoff" title="Час початку матчу">${getKickoffLabel(m.time)}</span>`
+                                    ? `<span class="match__kickoff" title="Час початку матчу">${escapeHtml(getKickoffLabel(m.time))}</span>`
                                     : "";
                                 const scoreOrTime = m.score
-                                    ? `<span class="score">${m.score}</span>`
-                                    : getKickoffLabel(m.time);
+                                    ? `<span class="score">${escapeHtml(m.score)}</span>`
+                                    : escapeHtml(getKickoffLabel(m.time));
 
                                 html += `
                 <div class="match">
                     <div class="match__league">${renderLeagueLabel(m?.league || "")}</div>
                     <div class="match__body">
                         <div class="match__teams">
-                            <span class="match__teams-main">${m?.home || "?"} – ${m?.away || "?"}</span>
+                            <span class="match__teams-main">${escapeHtml(m?.home || "?")} – ${escapeHtml(m?.away || "?")}</span>
                         </div>
                         <div class="time${isLive ? ' time--live' : ''}${kickoff ? ' time--live-with-score' : ''}">${kickoff}${scoreOrTime}${isLive ? '<span class="match__live" aria-label="Матч триває">LIVE</span>' : ''}${staleLive ? '<span class="match__stale" title="Показано останній відомий рахунок; фінальний результат ще не підтверджено">Дані застаріли</span>' : ''}</div>
                     </div>
@@ -1277,12 +1291,21 @@
                 } catch (err) {
                     console.log(err);
                     content.innerHTML =
-                        "<div id='error'>❌ JSON error: " + err.message + "</div>";
+                        "<div id='error'>❌ JSON error: " + escapeHtml(err.message) + "</div>";
                 }
             }
 
             load();
-            setInterval(load, 60000);
+            setInterval(() => {
+                if (typeof document === "undefined" || !document.hidden) {
+                    load();
+                }
+            }, 60000);
+            if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+                document.addEventListener("visibilitychange", () => {
+                    if (!document.hidden) load();
+                });
+            }
         </script>
 
     </body>

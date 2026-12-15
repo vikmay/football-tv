@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const parser = vm.createContext({ require, console, process, fetch, AbortSignal });
-vm.runInContext(fs.readFileSync('parse.js', 'utf8').replace(/main\(\)\.catch\([\s\S]*$/, ''), parser);
+vm.runInContext(fs.readFileSync('parse.js', 'utf8').replace(/if\s*\(require\.main\s*===\s*module\)[\s\S]*$/, ''), parser);
 
 async function test() {
   const today = parser.getKyivTodayIso();

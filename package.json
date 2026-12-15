@@ -1,0 +1,11 @@
+{
+  "name": "football-tv",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static football TV schedule and UPL standings",
+  "scripts": {
+    "start": "node parse.js",
+    "refresh": "node parse.js --force",
+    "test": "node test_schedule_times.js && node test_current_scores.js && node test_live.js && node test_audit_fixes.js"
+  }
+}

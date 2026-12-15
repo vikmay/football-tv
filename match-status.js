@@ -3,6 +3,10 @@
     return /^(live|in progress|in play|1st half|2nd half|first half|second half|half time|halftime|ht|1h|2h|et|extra time|penalties|penalty shootout|break|int|bt|p)$/i.test(String(status || "").trim());
   }
 
+  function isFinishedStatus(status) {
+    return /^(match finished|finished|ft|aet|pen|after extra time|after penalties|awarded|wo|walkover)$/i.test(String(status || "").trim());
+  }
+
   function getKickoffLabel(time) {
     const value = String(time || "").trim();
     // Older snapshots used midnight as a placeholder for a missing kickoff.
@@ -17,6 +21,6 @@
     return Number.isFinite(age) && age >= -60000 && age <= 15 * 60000;
   }
 
-  if (typeof module !== "undefined" && module.exports) module.exports = { isLiveStatus, isLiveMatch, getKickoffLabel };
-  else Object.assign(root, { isLiveStatus, isLiveMatch, getKickoffLabel });
+  if (typeof module !== "undefined" && module.exports) module.exports = { isLiveStatus, isFinishedStatus, isLiveMatch, getKickoffLabel };
+  else Object.assign(root, { isLiveStatus, isFinishedStatus, isLiveMatch, getKickoffLabel });
 })(globalThis);
