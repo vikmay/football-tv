@@ -1,39 +1,6 @@
 {
   "УПЛ": [
     {
-      "home": "Верес Рівне",
-      "away": "ФК Харків",
-      "league": "УПЛ",
-      "time": "13:00",
-      "date": "неділя, 13 грудня",
-      "dateIso": "2026-12-13",
-      "status": "Match Finished",
-      "score": "1 - 0",
-      "scoreUpdatedAt": "2026-12-14T15:52:02.046Z"
-    },
-    {
-      "home": "Колос Ковалівка",
-      "away": "Зоря Луганськ",
-      "league": "УПЛ",
-      "time": "13:00",
-      "date": "неділя, 13 грудня",
-      "dateIso": "2026-12-13",
-      "status": "Match Finished",
-      "score": "0 - 2",
-      "scoreUpdatedAt": "2026-12-14T15:52:02.046Z"
-    },
-    {
-      "home": "Полісся Житомир",
-      "away": "Чорноморець Одеса",
-      "league": "УПЛ",
-      "time": "13:00",
-      "date": "неділя, 13 грудня",
-      "dateIso": "2026-12-13",
-      "status": "Match Finished",
-      "score": "2 - 1",
-      "scoreUpdatedAt": "2026-12-14T15:52:02.046Z"
-    },
-    {
       "home": "Оболонь Київ",
       "away": "Епіцентр",
       "league": "УПЛ",
